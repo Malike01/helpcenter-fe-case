@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import Image, { StaticImageData } from "next/image";
 import { Eye, ThumbsUp, ThumbsDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -54,14 +55,16 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
     : [];
 
   return (
-    <button
+    <motion.button
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      whileTap={{ scale: 0.98 }}
       onClick={() => navigateToArticle(article.slug)}
       className={cn(
         "flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full",
         className,
       )}
     >
-      <div className="w-16 h-16 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:-translate-y-1">
+      <div className="w-16 h-16 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110">
         {iconSrc ? (
           <Image
             src={iconSrc}
@@ -88,6 +91,6 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
           ))}
         </div>
       )}
-    </button>
+    </motion.button>
   );
 }

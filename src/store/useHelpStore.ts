@@ -141,25 +141,4 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
     return category?.title ?? "";
   },
 
-  submitFeedback: (slug: string, isPositive: boolean) => {
-    const { articleDetails } = get();
-    const detail = articleDetails[slug];
-    if (!detail) return;
-
-    set({
-      articleDetails: {
-        ...articleDetails,
-        [slug]: {
-          ...detail,
-          stats: {
-            ...detail.stats,
-            likes: isPositive ? detail.stats.likes + 1 : detail.stats.likes,
-            dislikes: isPositive
-              ? detail.stats.dislikes
-              : detail.stats.dislikes + 1,
-          },
-        },
-      },
-    });
-  },
 }));
