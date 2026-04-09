@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
 import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
 import { Eye, ThumbsUp, ThumbsDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Article } from "@/types";
+import { useHashRouter } from "@/lib/useHashRouter";
+import { useHelpStore } from "@/store/useHelpStore";
+import type { EnrichedArticle } from "@/types";
 import LiveStatusIcon from "@/assets/icons/sidebar/live-status.png";
 import CancelIcon from "@/assets/icons/sidebar/cancel.png";
 import VerifiedShieldIcon from "@/assets/icons/sidebar/verified-shield.png";
@@ -17,7 +20,7 @@ const iconMap: Record<string, StaticImageData> = {
 };
 
 interface ArticleCardProps {
-  article: Article & { categoryIcon: string; categoryTitle: string };
+  article: EnrichedArticle;
   className?: string;
 }
 
@@ -25,11 +28,10 @@ const StatPill = ({
   icon: Icon,
   value,
 }: {
-  icon: any;
+  icon: React.ElementType;
   value: number;
-  id: string;
 }) => (
-  <div className="flex items-center gap-2 bg-[#2a2a2a] hover:bg-[#333333] transition-colors px-3 py-1.5 rounded-full text-[13px] text-[#b8b8b8] border-none">
+  <div className="flex items-center gap-2 bg-surface-active hover:bg-surface-hover transition-colors px-3 py-1.5 rounded-full text-[13px] text-[#b8b8b8] border-none">
     <Icon className="w-4 h-4" fill="#b8b8b8" strokeWidth={1} color="#b8b8b8" />
     <span className="font-medium">{value.toLocaleString("tr-TR")}</span>
   </div>
@@ -37,22 +39,28 @@ const StatPill = ({
 
 export function ArticleCard({ article, className }: ArticleCardProps) {
   const iconSrc = iconMap[article.categoryIcon];
+  const { navigateToArticle } = useHashRouter();
+  const { articleDetails } = useHelpStore();
 
-  const stats = [
-    { id: "views", icon: Eye, value: article.stats.views },
-    { id: "likes", icon: ThumbsUp, value: article.stats.likes },
-    { id: "dislikes", icon: ThumbsDown, value: article.stats.dislikes },
-  ];
+  const detail = articleDetails[article.slug];
+  const stats = detail?.stats;
+
+  const statItems = stats
+    ? [
+        { id: "views", icon: Eye, value: stats.views },
+        { id: "likes", icon: ThumbsUp, value: stats.likes },
+        { id: "dislikes", icon: ThumbsDown, value: stats.dislikes },
+      ]
+    : [];
 
   return (
-    <Link
-      href={`#${article.id}`}
+    <button
+      onClick={() => navigateToArticle(article.slug)}
       className={cn(
         "flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full",
         className,
       )}
     >
-      {/* Icon Area */}
       <div className="w-16 h-16 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:-translate-y-1">
         {iconSrc ? (
           <Image
@@ -65,27 +73,21 @@ export function ArticleCard({ article, className }: ArticleCardProps) {
         ) : null}
       </div>
 
-      {/* Title */}
       <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-1">
         {article.title}
       </h3>
 
-      {/* Summary */}
       <p className="text-sm text-muted-foreground line-clamp-3 mb-6 leading-relaxed px-2">
         {article.summary}
       </p>
 
-      {/* Stats */}
-      <div className="flex items-center justify-center gap-2 mt-auto w-full">
-        {stats.map((stat) => (
-          <StatPill
-            key={stat.id}
-            id={stat.id}
-            icon={stat.icon}
-            value={stat.value}
-          />
-        ))}
-      </div>
-    </Link>
+      {statItems.length > 0 && (
+        <div className="flex items-center justify-center gap-2 mt-auto w-full">
+          {statItems.map((stat) => (
+            <StatPill key={stat.id} icon={stat.icon} value={stat.value} />
+          ))}
+        </div>
+      )}
+    </button>
   );
 }

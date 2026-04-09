@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { Search, X } from 'lucide-react';
-import { TEXTS } from '@/constants';
-import { cn } from '@/lib/utils';
-import { useHelpStore } from '@/store/useHelpStore';
-import { CATEGORIES } from '@/mock/mockData';
+import React, { useEffect, useState } from "react";
+import { Search, X } from "lucide-react";
+import { TEXTS } from "@/constants";
+import { cn } from "@/lib/utils";
+import { useHelpStore } from "@/store/useHelpStore";
 
 export function SearchBar({ className }: { className?: string }) {
-  const { searchQuery, setSearchQuery, filterData, setIsSearching } = useHelpStore();
+  const { searchQuery, setSearchQuery, filterData, setIsSearching } =
+    useHelpStore();
   const [localQuery, setLocalQuery] = useState(searchQuery);
 
   // Debounce for smooth filtering and skeleton simulation
@@ -16,7 +16,7 @@ export function SearchBar({ className }: { className?: string }) {
     setIsSearching(true);
     const handler = setTimeout(() => {
       setSearchQuery(localQuery);
-      filterData(localQuery, CATEGORIES);
+      filterData(localQuery);
     }, 400);
 
     return () => clearTimeout(handler);
@@ -28,17 +28,17 @@ export function SearchBar({ className }: { className?: string }) {
   }, [searchQuery]);
 
   const handleClear = () => {
-    setLocalQuery('');
+    setLocalQuery("");
   };
 
   return (
     <div className={cn("relative", className)}>
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-      <input 
-        type="text" 
+      <input
+        type="text"
         value={localQuery}
         onChange={(e) => setLocalQuery(e.target.value)}
-        placeholder={TEXTS.common.searchPlaceholder} 
+        placeholder={TEXTS.common.searchPlaceholder}
         aria-label={TEXTS.common.searchPlaceholder}
         className="w-full h-11 bg-card border border-border rounded-xl pl-10 pr-4 text-sm text-foreground focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground"
       />

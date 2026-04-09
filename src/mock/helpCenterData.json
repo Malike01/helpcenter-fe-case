@@ -1,0 +1,399 @@
+{
+  "categories": [
+    {
+      "id": "genel-konular",
+      "title": "Genel Konular",
+      "icon": "cross",
+      "articles": [
+        {
+          "id": "g1",
+          "slug": "itemavm-com-guvenilir-mi",
+          "title": "Manuel ve Stoktan Otomatik Teslimat Nedir?",
+          "summary": "itemAVM, güvenilir alışveriş deneyimi sunan, kullanıcı dostu bir platformdur. Tüm işlemler güvenlik protokolleri ile korunmaktadır."
+        },
+        {
+          "id": "g2",
+          "slug": "size-nasil-ulasabilirim",
+          "title": "Size Nasıl Ulaşabilirim?",
+          "summary": "itemAVM destek ekibine canlı destek, e-posta ve telefon üzerinden kolayca ulaşabilirsiniz."
+        },
+        {
+          "id": "g3",
+          "slug": "ilan-satislarini-nasil-video-kaydina-alabilirim",
+          "title": "İlan Satışlarını Nasıl Video Kaydına Alabilirim?",
+          "summary": "İlan satışlarınızı video kaydına almak için platform üzerindeki kayıt özelliğini kullanabilirsiniz."
+        },
+        {
+          "id": "g4",
+          "slug": "itemavm-uyeligim-icin-mail-ve-telefon-onayi-nasil-yapabilirim",
+          "title": "itemAVM Üyeliğim için Mail ve Telefon Onayı Nasıl Yapabilirim?",
+          "summary": "Üyelik onayınızı tamamlamak için e-posta adresinize gelen doğrulama bağlantısına tıklayın ve telefon numaranızı doğrulayın."
+        },
+        {
+          "id": "g5",
+          "slug": "stoklu-ilan-nasil-eklenir",
+          "title": "Stoklu İlan Nasıl Eklenir?",
+          "summary": "Stoklu ilan eklemek için ilan oluşturma adımlarında stok seçeneklerini aktif edip ürün bilgilerini girin."
+        },
+        {
+          "id": "g6",
+          "slug": "manuel-ve-stoktan-otomatik-teslimat-nedir",
+          "title": "Manuel ve Stoktan Otomatik Teslimat Nedir?",
+          "summary": "itemAVM stoktan otomatik teslimatı tercih etmeniz durumunda, stoklarınız üstünden doğrudan teslimat sağlama seçenekleri sağlanır."
+        }
+      ]
+    },
+    {
+      "id": "odeme-yontemleri",
+      "title": "Ödeme Yöntemleri",
+      "icon": "shield",
+      "articles": [
+        {
+          "id": "o1",
+          "slug": "kredi-karti-ile-odeme",
+          "title": "Kredi Kartı ile Ödeme",
+          "summary": "Kredi kartı ile güvenli ödeme işlemlerinizi nasıl gerçekleştireceğinizi adım adım öğrenin."
+        },
+        {
+          "id": "o2",
+          "slug": "havale-eft-islemleri",
+          "title": "Havale/EFT İşlemleri",
+          "summary": "Havale ve EFT ile ödeme yapmak için banka hesap bilgilerimizi ve işlem adımlarını inceleyin."
+        }
+      ]
+    },
+    {
+      "id": "kapak-fotografi",
+      "title": "Kapak Fotoğrafı Değiştirme",
+      "icon": "play",
+      "articles": [
+        {
+          "id": "k1",
+          "slug": "fotograf-nasil-yuklenir",
+          "title": "Fotoğraf Nasıl Yüklenir?",
+          "summary": "Profil veya ilan fotoğrafınızı yüklemek için gereken adımları ve desteklenen formatları öğrenin."
+        },
+        {
+          "id": "k2",
+          "slug": "onerilen-boyutlar",
+          "title": "Önerilen Boyutlar",
+          "summary": "En iyi görüntü kalitesi için önerilen fotoğraf boyutlarını ve oran bilgilerini inceleyin."
+        }
+      ]
+    },
+    {
+      "id": "yayinci-ekosistemi",
+      "title": "Yayıncı Ekosistemi",
+      "icon": "signal",
+      "articles": [
+        {
+          "id": "y1",
+          "slug": "yayinci-nasil-olunur",
+          "title": "Yayıncı Nasıl Olunur?",
+          "summary": "itemAVM yayıncı programına katılmak için gereken şartları ve başvuru sürecini öğrenin."
+        },
+        {
+          "id": "y2",
+          "slug": "desteklenen-platformlar",
+          "title": "Desteklenen Platformlar",
+          "summary": "itemAVM yayıncı ekosisteminin desteklediği platformları ve entegrasyonları keşfedin."
+        }
+      ]
+    },
+    {
+      "id": "kapak-fotografi-2",
+      "title": "Kapak Fotoğrafı Değiştirme",
+      "icon": "play",
+      "articles": [
+        {
+          "id": "k3",
+          "slug": "kapak-fotografi-boyutlari",
+          "title": "Kapak Fotoğrafı Boyutları",
+          "summary": "Kapak fotoğrafınız için önerilen boyutları ve görünüm ipuçlarını inceleyin."
+        },
+        {
+          "id": "k4",
+          "slug": "kapak-fotografi-guncelleme",
+          "title": "Kapak Fotoğrafı Güncelleme",
+          "summary": "Mevcut kapak fotoğrafınızı nasıl değiştirebileceğinizi adım adım öğrenin."
+        }
+      ]
+    },
+    {
+      "id": "yayinci-ekosistemi-2",
+      "title": "Yayıncı Ekosistemi",
+      "icon": "signal",
+      "articles": [
+        {
+          "id": "y3",
+          "slug": "yayinci-basvuru-sureci",
+          "title": "Yayıncı Başvuru Süreci",
+          "summary": "Yayıncı olmak için başvuru formunu doldurun ve onay sürecini takip edin."
+        },
+        {
+          "id": "y4",
+          "slug": "yayinci-kazanc-modeli",
+          "title": "Yayıncı Kazanç Modeli",
+          "summary": "Yayıncı olarak elde edebileceğiniz kazançları ve ödeme modellerini inceleyin."
+        }
+      ]
+    },
+    {
+      "id": "odeme-yontemleri-2",
+      "title": "Ödeme Yöntemleri",
+      "icon": "shield",
+      "articles": [
+        {
+          "id": "o3",
+          "slug": "taksitli-odeme-secenekleri",
+          "title": "Taksitli Ödeme Seçenekleri",
+          "summary": "Taksitli ödeme imkanları ve desteklenen banka kartlarını inceleyin."
+        },
+        {
+          "id": "o4",
+          "slug": "odeme-guvenligi",
+          "title": "Ödeme Güvenliği",
+          "summary": "Ödeme işlemlerinizin güvenlik protokolleri ve 3D Secure koruması hakkında bilgi edinin."
+        }
+      ]
+    },
+    {
+      "id": "genel-konular-2",
+      "title": "Genel Konular",
+      "icon": "cross",
+      "articles": [
+        {
+          "id": "g7",
+          "slug": "hesap-silme-islemi",
+          "title": "Hesap Silme İşlemi",
+          "summary": "Hesabınızı kalıcı olarak silmek istiyorsanız izlemeniz gereken adımları inceleyin."
+        },
+        {
+          "id": "g8",
+          "slug": "sifre-sifirlama",
+          "title": "Şifre Sıfırlama",
+          "summary": "Şifrenizi unuttuysanız veya değiştirmek istiyorsanız sıfırlama adımlarını takip edin."
+        }
+      ]
+    },
+    {
+      "id": "kapak-fotografi-3",
+      "title": "Kapak Fotoğrafı Değiştirme",
+      "icon": "play",
+      "articles": [
+        {
+          "id": "k5",
+          "slug": "fotograf-kirpma-araci",
+          "title": "Fotoğraf Kırpma Aracı",
+          "summary": "Platform üzerindeki fotoğraf kırpma aracını kullanarak görsellerinizi düzenleyin."
+        },
+        {
+          "id": "k6",
+          "slug": "fotograf-kalitesi-ipuclari",
+          "title": "Fotoğraf Kalitesi İpuçları",
+          "summary": "Yüksek kaliteli fotoğraf yüklemek için dikkat etmeniz gereken noktaları öğrenin."
+        }
+      ]
+    }
+  ],
+  "articleDetails": {
+    "itemavm-com-guvenilir-mi": {
+      "content": "itemAVM, Türkiye'nin önde gelen dijital ürün pazaryerlerinden biridir. Platform, kullanıcılarına güvenli ve hızlı alışveriş deneyimi sunar.\n\nGüvenlik önlemlerimiz:\n• SSL sertifikası ile şifrelenmiş veri iletişimi\n• 3D Secure ödeme altyapısı\n• 7/24 müşteri destek hizmeti\n• Alıcı koruma programı\n\nitemAVM olarak kullanıcılarımızın güvenliği her zaman önceliğimizdir. Tüm satışlar platform güvencesi altında gerçekleştirilmektedir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 10998,
+        "likes": 205,
+        "dislikes": 20
+      }
+    },
+    "size-nasil-ulasabilirim": {
+      "content": "itemAVM destek ekibine birden fazla kanal üzerinden ulaşabilirsiniz:\n\n1. Canlı Destek: Web sitemiz üzerinden 7/24 canlı destek hizmetimizden yararlanabilirsiniz.\n2. E-posta: destek@itemavm.com adresine e-posta göndererek detaylı bir şekilde sorununuzu iletebilirsiniz.\n3. Telefon: 0850 XXX XX XX numaralı hattımızdan hafta içi 09:00-18:00 saatleri arasında bize ulaşabilirsiniz.\n\nDestek talepleriniz en kısa sürede cevaplanmaktadır.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 8432,
+        "likes": 178,
+        "dislikes": 15
+      }
+    },
+    "ilan-satislarini-nasil-video-kaydina-alabilirim": {
+      "content": "İlan satışlarınızı video kaydına almak için aşağıdaki adımları izleyebilirsiniz:\n\n1. Satıcı paneline giriş yapın\n2. İlgili ilanınızın detay sayfasına gidin\n3. 'Kayıt Başlat' butonuna tıklayın\n4. Satış işleminizi gerçekleştirin\n5. Kayıt otomatik olarak tamamlanacaktır\n\nKaydedilen videolar 'Satış Kayıtlarım' bölümünden erişilebilir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 6754,
+        "likes": 142,
+        "dislikes": 8
+      }
+    },
+    "itemavm-uyeligim-icin-mail-ve-telefon-onayi-nasil-yapabilirim": {
+      "content": "Üyelik onay sürecinizi tamamlamak için:\n\nE-posta Onayı:\n1. Kayıt sırasında belirttiğiniz e-posta adresinizi kontrol edin\n2. itemAVM'den gelen doğrulama e-postasını bulun\n3. E-postadaki 'Hesabımı Doğrula' bağlantısına tıklayın\n\nTelefon Onayı:\n1. Profil ayarlarınıza gidin\n2. Telefon numaranızı girin\n3. SMS ile gelen 6 haneli kodu ilgili alana yazın\n4. 'Onayla' butonuna tıklayın\n\nHer iki doğrulama da hesap güvenliğiniz için gereklidir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 9123,
+        "likes": 198,
+        "dislikes": 12
+      }
+    },
+    "stoklu-ilan-nasil-eklenir": {
+      "content": "Stoklu ilan eklemek için:\n\n1. Satıcı panelinden 'Yeni İlan Ekle' butonuna tıklayın\n2. Ürün kategorisini seçin\n3. Ürün bilgilerini doldurun (başlık, açıklama, fiyat)\n4. 'Stok Yönetimi' bölümünde stok adedini belirleyin\n5. Teslimat yöntemini seçin (Manuel veya Otomatik)\n6. Ürün görsellerini yükleyin\n7. 'İlanı Yayınla' butonuna tıklayın\n\nStok miktarınız tükendiğinde ilan otomatik olarak pasif hale getirilir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 7890,
+        "likes": 165,
+        "dislikes": 10
+      }
+    },
+    "manuel-ve-stoktan-otomatik-teslimat-nedir": {
+      "content": "itemAVM stoktan otomatik teslimatı tercih etmeniz durumunda, stoklarınız üstünden doğrudan teslimat sağlama seçenekleri sağlanır. Alıcı tarafından onaylanmasa da sipariş 24 saat içerisinde sistemimizde tamamlandı ibaresiyle yer alır. Manuel teslimatlar içinse siparişi 'Satıcı' tarafın başlatması ve tamamlandıktan sonra 'tamamlandı' seçeneğini işaretlemesi gereklidir. itemAVM platformu üzerinden ilan açarken manuel ve stoktan otomatik teslimat seçeneklerinden birini tercih ederek siparişlerin nasıl iletileceğini satıcı olarak belirleyebilirsiniz.\n\nManuel Teslimat:\n• Satıcı siparişi manuel olarak onaylar ve teslim eder\n• Teslimat süresi satıcıya bağlıdır\n• Özel ürünler için uygundur\n\nOtomatik Teslimat:\n• Sipariş anında otomatik olarak teslim edilir\n• Dijital ürünler için idealdir\n• 7/24 kesintisiz teslimat sağlar",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 10998,
+        "likes": 205,
+        "dislikes": 20
+      }
+    },
+    "kredi-karti-ile-odeme": {
+      "content": "Kredi kartı ile ödeme yapmak için:\n\n1. Ürünü sepetinize ekleyin\n2. 'Ödemeye Geç' butonuna tıklayın\n3. Ödeme yöntemi olarak 'Kredi Kartı' seçin\n4. Kart bilgilerinizi girin\n5. 3D Secure doğrulamasını tamamlayın\n6. Ödemeniz onaylandıktan sonra siparişiniz oluşturulur\n\nDesteklenen kartlar: Visa, Mastercard, Troy",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 5678,
+        "likes": 134,
+        "dislikes": 7
+      }
+    },
+    "havale-eft-islemleri": {
+      "content": "Havale/EFT ile ödeme yapmak için:\n\n1. Siparişinizi oluşturun ve ödeme yöntemi olarak 'Havale/EFT' seçin\n2. Ekrana gelen banka hesap bilgilerini not alın\n3. Bankanız üzerinden havale veya EFT işlemini gerçekleştirin\n4. Açıklama kısmına sipariş numaranızı yazın\n5. Ödemeniz 1-2 saat içinde onaylanır\n\nÖnemli: Ödeme açıklamasına sipariş numaranızı yazmayı unutmayın.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 4321,
+        "likes": 98,
+        "dislikes": 5
+      }
+    },
+    "fotograf-nasil-yuklenir": {
+      "content": "Fotoğraf yüklemek için:\n\n1. Profil sayfanıza veya ilan düzenleme sayfasına gidin\n2. 'Fotoğraf Yükle' veya kamera ikonuna tıklayın\n3. Bilgisayarınızdan fotoğrafı seçin veya sürükle-bırak yapın\n4. Kırpma aracıyla fotoğrafı düzenleyin\n5. 'Kaydet' butonuyla yüklemeyi tamamlayın\n\nDesteklenen formatlar: JPG, PNG, WebP\nMaksimum dosya boyutu: 5MB",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 3456,
+        "likes": 87,
+        "dislikes": 4
+      }
+    },
+    "onerilen-boyutlar": {
+      "content": "Optimum görüntü kalitesi için önerilen boyutlar:\n\n• Profil Fotoğrafı: 400x400 piksel (1:1 oran)\n• Kapak Fotoğrafı: 1200x400 piksel (3:1 oran)\n• Ürün Görseli: 800x800 piksel (1:1 oran)\n• Banner Görseli: 1920x600 piksel\n\nTüm görseller minimum 72 DPI çözünürlükte olmalıdır.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 2890,
+        "likes": 76,
+        "dislikes": 3
+      }
+    },
+    "yayinci-nasil-olunur": {
+      "content": "itemAVM yayıncı programına katılmak için:\n\n1. itemAVM hesabınıza giriş yapın\n2. 'Yayıncı Ol' sayfasına gidin\n3. Başvuru formunu doldurun\n4. Yayın yapacağınız platformu seçin\n5. Gerekli belgeleri yükleyin\n6. Başvurunuz 3-5 iş günü içinde değerlendirilir\n\nYayıncı olma koşulları:\n• Minimum 1000 takipçi\n• Aktif yayın geçmişi\n• Topluluk kurallarına uyum",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 12543,
+        "likes": 342,
+        "dislikes": 18
+      }
+    },
+    "desteklenen-platformlar": {
+      "content": "itemAVM yayıncı ekosistemi aşağıdaki platformları desteklemektedir:\n\n• Twitch\n• YouTube\n• Kick\n• Facebook Gaming\n• TikTok Live\n\nHer platform için özel entegrasyon ve takip araçları mevcuttur. Detaylı bilgi için yayıncı panelinizdeki 'Platform Bağla' bölümünü inceleyebilirsiniz.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 8901,
+        "likes": 234,
+        "dislikes": 11
+      }
+    },
+    "kapak-fotografi-boyutlari": {
+      "content": "Kapak fotoğrafı boyutları platformda en iyi görünüm için aşağıdaki ölçülere uygun olmalıdır:\n\n• Masaüstü: 1200x400 piksel (3:1 oran)\n• Mobil: 800x400 piksel (2:1 oran)\n• Minimum çözünürlük: 72 DPI\n\nFotoğrafınızın merkezinde önemli içerikler bulunmalıdır, çünkü farklı cihazlarda kırpma yapılabilir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 4567,
+        "likes": 112,
+        "dislikes": 6
+      }
+    },
+    "kapak-fotografi-guncelleme": {
+      "content": "Kapak fotoğrafınızı güncellemek için:\n\n1. Profil sayfanıza gidin\n2. Kapak fotoğrafının üzerine gelin\n3. Beliren 'Düzenle' ikonuna tıklayın\n4. Yeni fotoğrafınızı seçin\n5. Kırpma ve konumlandırma yapın\n6. 'Kaydet' butonuna tıklayın\n\nDeğişiklik anında uygulanır.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 3210,
+        "likes": 89,
+        "dislikes": 4
+      }
+    },
+    "yayinci-basvuru-sureci": {
+      "content": "Yayıncı başvuru süreci:\n\n1. Başvuru formunu eksiksiz doldurun\n2. Kimlik doğrulama belgelerinizi yükleyin\n3. Yayın platformunuzu bağlayın\n4. Kanal istatistiklerinizi paylaşın\n5. Başvurunuz incelemeye alınır (3-5 iş günü)\n6. Onay e-postası alırsınız\n\nBaşvuru reddedilirse, 30 gün sonra yeniden başvurabilirsiniz.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 6789,
+        "likes": 187,
+        "dislikes": 9
+      }
+    },
+    "yayinci-kazanc-modeli": {
+      "content": "Yayıncı kazanç modeli:\n\n• Satış Komisyonu: Her satıştan belirli bir komisyon oranı kazanırsınız\n• Bonus Programı: Aylık hedefleri aşan yayıncılara ek bonus verilir\n• Sponsorluk: Markalar ile sponsorluk anlaşmaları yapabilirsiniz\n\nÖdeme dönemleri:\n• Haftalık ödeme seçeneği\n• Minimum ödeme tutarı: 100 TL\n• Ödeme yöntemleri: Banka havalesi, papara",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 9876,
+        "likes": 267,
+        "dislikes": 14
+      }
+    },
+    "taksitli-odeme-secenekleri": {
+      "content": "Taksitli ödeme seçenekleri:\n\n• 3 taksit: Tüm kartlarla\n• 6 taksit: Anlaşmalı bankalarla\n• 9 taksit: Seçili ürünlerde\n• 12 taksit: Kampanyalı dönemlerde\n\nAnlaşmalı bankalar: Ziraat, Garanti, İş Bankası, Yapı Kredi, Akbank, Halkbank\n\nTaksit seçenekleri ürün ve kampanya durumuna göre değişkenlik gösterebilir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 7654,
+        "likes": 189,
+        "dislikes": 11
+      }
+    },
+    "odeme-guvenligi": {
+      "content": "itemAVM ödeme güvenliği:\n\n• 3D Secure ile korunan tüm kart ödemeleri\n• PCI DSS uyumlu ödeme altyapısı\n• SSL şifreleme ile güvenli veri iletimi\n• Fraud önleme sistemleri\n• Alıcı koruma programı\n\nÖdeme bilgileriniz hiçbir şekilde sistemimizde saklanmaz. Tüm işlemler güvenli ödeme geçidi üzerinden gerçekleştirilir.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 5432,
+        "likes": 156,
+        "dislikes": 7
+      }
+    },
+    "hesap-silme-islemi": {
+      "content": "Hesabınızı silmek için:\n\n1. Ayarlar sayfasına gidin\n2. 'Hesap' bölümünü açın\n3. 'Hesabımı Sil' seçeneğine tıklayın\n4. Şifrenizi girerek onaylayın\n5. Silme işlemi 7 gün içinde tamamlanır\n\nÖnemli: Hesap silme işlemi geri alınamaz. Aktif siparişleriniz varsa önce bunların tamamlanmasını bekleyin.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 3211,
+        "likes": 67,
+        "dislikes": 22
+      }
+    },
+    "sifre-sifirlama": {
+      "content": "Şifrenizi sıfırlamak için:\n\n1. Giriş sayfasında 'Şifremi Unuttum' bağlantısına tıklayın\n2. Kayıtlı e-posta adresinizi girin\n3. E-postanıza gelen sıfırlama bağlantısına tıklayın\n4. Yeni şifrenizi belirleyin (en az 8 karakter)\n5. Yeni şifrenizle giriş yapın\n\nGüvenlik ipucu: Büyük harf, küçük harf, rakam ve özel karakter içeren güçlü şifreler kullanın.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 8765,
+        "likes": 201,
+        "dislikes": 9
+      }
+    },
+    "fotograf-kirpma-araci": {
+      "content": "Fotoğraf kırpma aracını kullanmak için:\n\n1. Fotoğrafınızı yükleyin\n2. Kırpma çerçevesini istediğiniz alana sürükleyin\n3. Köşelerden boyutlandırma yapın\n4. Döndürme ikonuyla fotoğrafı döndürebilirsiniz\n5. 'Uygula' butonuna tıklayın\n\nKırpma aracı orijinal fotoğrafı değiştirmez, kırpılmış versiyonu yeni dosya olarak kaydeder.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 2345,
+        "likes": 54,
+        "dislikes": 3
+      }
+    },
+    "fotograf-kalitesi-ipuclari": {
+      "content": "Yüksek kaliteli fotoğraflar için:\n\n• Doğal ışık kullanın\n• Arka planı sade tutun\n• Minimum 800x800 piksel çözünürlük kullanın\n• JPEG veya PNG formatı tercih edin\n• Dosya boyutunu 5MB altında tutun\n• Fotoğrafta filigran kullanmayın\n\nProfesyonel görünüm için ürünlerinizi farklı açılardan çekin.",
+      "images": ["cover-image"],
+      "stats": {
+        "views": 1987,
+        "likes": 43,
+        "dislikes": 2
+      }
+    }
+  }
+}
