@@ -8,12 +8,12 @@ export const TEXTS = {
     categories: "Kategoriler",
   },
   
-  // Only related to the Help Center page
   helpCenter: {
     title: "Yardım Merkezi",
     welcome: "Yardım Merkezine Hoş Geldiniz",
     description: "Sık sorulan sorulara göz atabilir, işlemlerinizle ilgili hızlıca destek alabilir ve aradığınız yanıta kolayca ulaşabilirsiniz.",
     liveSupportBtn: "Canlı Desteğe Bağlan",
+    noResult: "Arama kriterlerinize uygun sonuç bulunamadı.",
   },
   
   // Related to feedback or survey areas
