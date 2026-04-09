@@ -30,27 +30,27 @@ npm run dev
 
 ### Diğer Komutlar
 
-| Komut            | Açıklama                          |
-| ---------------- | --------------------------------- |
-| `npm run dev`    | Geliştirme sunucusunu başlatır    |
-| `npm run build`  | Production build oluşturur        |
-| `npm run start`  | Production sunucusunu başlatır    |
-| `npm run lint`   | ESLint ile kod kontrolü yapar     |
+| Komut           | Açıklama                       |
+| --------------- | ------------------------------ |
+| `npm run dev`   | Geliştirme sunucusunu başlatır |
+| `npm run build` | Production build oluşturur     |
+| `npm run start` | Production sunucusunu başlatır |
+| `npm run lint`  | ESLint ile kod kontrolü yapar  |
 
 ---
 
 ## Kullanılan Teknolojiler
 
-| Teknoloji          | Versiyon | Kullanım Amacı                                       |
-| ------------------ | -------- | ---------------------------------------------------- |
-| **Next.js**        | 14.2     | App Router, SSR/SSG, dosya tabanlı routing            |
-| **React**          | 18       | UI bileşen kütüphanesi                               |
-| **TypeScript**     | 5        | Tip güvenliği ve geliştirici deneyimi                |
-| **Tailwind CSS**   | 3.4      | Utility-first CSS framework                          |
-| **Zustand**        | 5        | Hafif ve performanslı global state yönetimi           |
-| **Framer Motion**  | 11       | Animasyonlar ve geçiş efektleri                      |
-| **Lucide React**   | 0.360    | İkon kütüphanesi                                     |
-| **clsx + tailwind-merge** | -  | Koşullu ve çakışmasız Tailwind class birleştirme     |
+| Teknoloji                 | Versiyon | Kullanım Amacı                                   |
+| ------------------------- | -------- | ------------------------------------------------ |
+| **Next.js**               | 14.2     | App Router, SSR/SSG, dosya tabanlı routing       |
+| **React**                 | 18       | UI bileşen kütüphanesi                           |
+| **TypeScript**            | 5        | Tip güvenliği ve geliştirici deneyimi            |
+| **Tailwind CSS**          | 3.4      | Utility-first CSS framework                      |
+| **Zustand**               | 5        | Hafif ve performanslı global state yönetimi      |
+| **Framer Motion**         | 11       | Animasyonlar ve geçiş efektleri                  |
+| **Lucide React**          | 0.360    | İkon kütüphanesi                                 |
+| **clsx + tailwind-merge** | -        | Koşullu ve çakışmasız Tailwind class birleştirme |
 
 ---
 
@@ -128,4 +128,4 @@ Tüm UI metinleri `constants/index.ts` dosyasında `TEXTS` objesi altında tutul
 - Mock veri `src/mock/helpCenterData.json` dosyasında tutulur. Gerçek bir API entegrasyonunda bu dosya bir API çağrısı ile değiştirilmelidir.
 - Sidebar accordion animasyonları **Framer Motion** `AnimatePresence` ile yönetilir.
 - Proje **responsive** tasarıma sahiptir. Mobil görünümde sidebar, hamburger menü drawer olarak açılır.
-- GitHub Actions ile her push ve PR'da **lint**, **type-check** ve **build** adımları otomatik çalışır.
+- GitHub Actions ile her push ve PR'da **type-check** ve **build** adımları otomatik çalışır.
