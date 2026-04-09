@@ -2,13 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
-import { CATEGORIES } from '@/mock/mockData';
-import { TEXTS } from '@/constants';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useHelpStore } from '@/store/useHelpStore';
 import Image, { StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { SearchBar } from '@/components/ui/SearchBar';
 
 import LiveStatusIcon from '@/assets/icons/sidebar/live-status.png';
 import CancelIcon from '@/assets/icons/sidebar/cancel.png';
@@ -24,44 +24,42 @@ const iconMap: Record<string, StaticImageData> = {
 
 export function Sidebar({ className }: { className?: string }) {
   const params = useParams();
+  const { filteredCategories } = useHelpStore();
   const [openCategoryId, setOpenCategoryId] = useState<string | null>(null);
   
   const articleId = params?.articleId as string | undefined;
 
   useEffect(() => {
     if (articleId) {
-      const category = CATEGORIES.find(c => c.items.some(i => i.id === articleId));
+      const category = filteredCategories.find(c => c.items.some(i => i.id === articleId));
       if (category) {
         setOpenCategoryId(category.id);
       }
     } else {
-      setOpenCategoryId(CATEGORIES[0]?.id || null);
+      setOpenCategoryId(filteredCategories[0]?.id || null);
     }
-  }, [articleId]);
+  }, [articleId, filteredCategories]);
 
   const toggleCategory = (id: string) => {
     setOpenCategoryId(prev => (prev === id ? null : id));
   };
 
   return (
-    <div className={cn("flex flex-col w-full h-full md:w-[400px] md:border-r md:border-border", className)}>
+    <div className={cn("flex flex-col w-full h-full md:w-[400px] relative", className)}>
+      {/* Custom Right Border starting from Search Bar (desktop only) */}
+      <div className="hidden md:block absolute right-0 top-4 bottom-0 w-px bg-border" />
+      
       {/* Desktop Top Section inside sidebar */}
-      <div className="hidden md:flex flex-col">
+      <div className="hidden md:flex flex-col pt-0">
         <div className="p-4 bg-background">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input 
-              type="text" 
-              placeholder={TEXTS.common.searchPlaceholder} 
-              aria-label={TEXTS.common.searchPlaceholder}
-              className="w-full h-11 bg-card border border-border rounded-xl pl-10 pr-4 text-sm text-foreground focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground"
-            />
+            <SearchBar />
           </div>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
-        {CATEGORIES.map((category) => {
+        {filteredCategories.map((category) => {
           const isOpen = openCategoryId === category.id;
           
           return (

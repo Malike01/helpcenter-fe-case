@@ -1,0 +1,91 @@
+import React from "react";
+import Image, { StaticImageData } from "next/image";
+import Link from "next/link";
+import { Eye, ThumbsUp, ThumbsDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Article } from "@/types";
+import LiveStatusIcon from "@/assets/icons/sidebar/live-status.png";
+import CancelIcon from "@/assets/icons/sidebar/cancel.png";
+import VerifiedShieldIcon from "@/assets/icons/sidebar/verified-shield.png";
+import PlayIcon from "@/assets/icons/sidebar/play.png";
+
+const iconMap: Record<string, StaticImageData> = {
+  signal: LiveStatusIcon,
+  shield: VerifiedShieldIcon,
+  play: PlayIcon,
+  cross: CancelIcon,
+};
+
+interface ArticleCardProps {
+  article: Article & { categoryIcon: string; categoryTitle: string };
+  className?: string;
+}
+
+const StatPill = ({
+  icon: Icon,
+  value,
+}: {
+  icon: any;
+  value: number;
+  id: string;
+}) => (
+  <div className="flex items-center gap-2 bg-[#2a2a2a] hover:bg-[#333333] transition-colors px-3 py-1.5 rounded-full text-[13px] text-[#b8b8b8] border-none">
+    <Icon className="w-4 h-4" fill="#b8b8b8" strokeWidth={1} color="#b8b8b8" />
+    <span className="font-medium">{value.toLocaleString("tr-TR")}</span>
+  </div>
+);
+
+export function ArticleCard({ article, className }: ArticleCardProps) {
+  const iconSrc = iconMap[article.categoryIcon];
+
+  const stats = [
+    { id: "views", icon: Eye, value: article.stats.views },
+    { id: "likes", icon: ThumbsUp, value: article.stats.likes },
+    { id: "dislikes", icon: ThumbsDown, value: article.stats.dislikes },
+  ];
+
+  return (
+    <Link
+      href={`#${article.id}`}
+      className={cn(
+        "flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full",
+        className,
+      )}
+    >
+      {/* Icon Area */}
+      <div className="w-16 h-16 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:-translate-y-1">
+        {iconSrc ? (
+          <Image
+            src={iconSrc}
+            alt={article.categoryTitle}
+            width={64}
+            height={64}
+            className="object-contain"
+          />
+        ) : null}
+      </div>
+
+      {/* Title */}
+      <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-1">
+        {article.title}
+      </h3>
+
+      {/* Summary */}
+      <p className="text-sm text-muted-foreground line-clamp-3 mb-6 leading-relaxed px-2">
+        {article.summary}
+      </p>
+
+      {/* Stats */}
+      <div className="flex items-center justify-center gap-2 mt-auto w-full">
+        {stats.map((stat) => (
+          <StatPill
+            key={stat.id}
+            id={stat.id}
+            icon={stat.icon}
+            value={stat.value}
+          />
+        ))}
+      </div>
+    </Link>
+  );
+}
