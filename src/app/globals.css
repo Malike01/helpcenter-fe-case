@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Color Palette - Based on the Dark Mode concept provided in Figma */
+  --background: #1a1a1a;        /* Main application background */
+  --foreground: #f4f4f5;        /* Primary text color */
+  
+  --sidebar: #1f1f1f;           /* Sidebar background */
+  
+  --card: #242424;              /* Content cards background */
+  --card-hover: #2a2a2a;        /* Hover state for cards */
+  
+  --border: #333333;            /* General border color */
+  
+  --primary: #0066FF;           /* Main Brand color (Blue - Live Support Button, etc.) */
+  --primary-hover: #005ce6;     
+  
+  --success: #00B85E;           /* Success color for positive actions (Yes button, etc.) */
+  --danger: #FF3B30;            /* Danger color for negative actions (No button, etc.) */
+  
+  --muted: #2a2a2a;             /* Darker/muted areas like search boxes */
+  --muted-foreground: #a1a1aa;  /* Secondary faded text color (Date, author name, statistics) */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
