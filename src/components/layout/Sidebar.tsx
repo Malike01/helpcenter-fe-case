@@ -13,7 +13,7 @@ import LiveStatusIcon from "@/assets/icons/sidebar/live-status.png";
 import CancelIcon from "@/assets/icons/sidebar/cancel.png";
 import VerifiedShieldIcon from "@/assets/icons/sidebar/verified-shield.png";
 import PlayIcon from "@/assets/icons/sidebar/play.png";
-import { cn } from "lib/utils";
+import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, StaticImageData> = {
   signal: LiveStatusIcon,
