@@ -55,6 +55,4 @@ export interface HelpStore {
   getActiveArticleSummary: () => EnrichedArticle | null;
   getActiveCategoryArticles: () => ArticleSummary[];
   getActiveCategoryTitle: () => string;
-
-  submitFeedback: (slug: string, isPositive: boolean) => void;
 }

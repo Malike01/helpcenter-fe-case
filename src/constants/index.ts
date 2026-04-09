@@ -22,6 +22,7 @@ export const TEXTS = {
     usefulQuestion: "Bu İçeriği Faydalı Buldunuz mu?",
     description: "Lorem ipsum color Lorem ipsum color Lorem ipsum color",
     votes: (count: number) => `(${count})`,
+    thankYou: "Geri bildiriminiz için teşekkürler!",
   },
 
   // Article detail page

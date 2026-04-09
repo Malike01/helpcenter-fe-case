@@ -1,37 +1,43 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ThumbsUp, ThumbsDown } from "lucide-react";
-import { useHelpStore } from "@/store/useHelpStore";
 import { TEXTS } from "@/constants";
 import { cn } from "@/lib/utils";
+import type { ArticleStats } from "@/types";
 
 interface FeedbackSectionProps {
-  slug: string;
+  initialStats: ArticleStats;
 }
 
-export function FeedbackSection({ slug }: FeedbackSectionProps) {
-  const { submitFeedback, getActiveArticleDetail } = useHelpStore();
+export function FeedbackSection({ initialStats }: FeedbackSectionProps) {
+  const [stats, setStats] = useState<ArticleStats>(initialStats);
   const [submittedFeedback, setSubmittedFeedback] = useState<
     "positive" | "negative" | null
   >(null);
 
-  const detail = getActiveArticleDetail();
-  const stats = detail?.stats;
-
   const handleFeedback = useCallback(
     (isPositive: boolean) => {
       if (submittedFeedback) return;
-      submitFeedback(slug, isPositive);
+
+      setStats((prev) => ({
+        ...prev,
+        likes: isPositive ? prev.likes + 1 : prev.likes,
+        dislikes: isPositive ? prev.dislikes : prev.dislikes + 1,
+      }));
       setSubmittedFeedback(isPositive ? "positive" : "negative");
     },
-    [slug, submitFeedback, submittedFeedback],
+    [submittedFeedback],
   );
 
-  if (!stats) return null;
-
   return (
-    <div className="w-full bg-card border border-border rounded-2xl p-8 text-center mt-8">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.3 }}
+      className="w-full bg-card border border-border rounded-2xl p-8 text-center mt-8"
+    >
       <h3 className="text-lg font-bold text-foreground mb-2">
         {TEXTS.feedback.usefulQuestion}
       </h3>
@@ -40,11 +46,13 @@ export function FeedbackSection({ slug }: FeedbackSectionProps) {
       </p>
 
       <div className="flex items-center justify-center gap-4">
-        <button
+        <motion.button
+          whileHover={{ scale: submittedFeedback ? 1 : 1.05 }}
+          whileTap={{ scale: submittedFeedback ? 1 : 0.95 }}
           onClick={() => handleFeedback(true)}
           disabled={submittedFeedback !== null}
           className={cn(
-            "flex items-center gap-2 px-6 py-2.5 rounded-lg border text-sm font-medium transition-all",
+            "flex items-center gap-2 px-6 py-2.5 rounded-lg border text-sm font-medium transition-all duration-300",
             submittedFeedback === "positive"
               ? "bg-success/20 border-green-500 text-green-500"
               : "border-green-500 text-green-500 hover:bg-green-500/10",
@@ -55,13 +63,15 @@ export function FeedbackSection({ slug }: FeedbackSectionProps) {
           <span>
             {TEXTS.common.yes} {TEXTS.feedback.votes(stats.likes)}
           </span>
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
+          whileHover={{ scale: submittedFeedback ? 1 : 1.05 }}
+          whileTap={{ scale: submittedFeedback ? 1 : 0.95 }}
           onClick={() => handleFeedback(false)}
           disabled={submittedFeedback !== null}
           className={cn(
-            "flex items-center gap-2 px-6 py-2.5 rounded-lg border text-sm font-medium transition-all",
+            "flex items-center gap-2 px-6 py-2.5 rounded-lg border text-sm font-medium transition-all duration-300",
             submittedFeedback === "negative"
               ? "bg-danger/20 border-red-500 text-red-500"
               : "border-red-500 text-red-500 hover:bg-red-500/10",
@@ -72,8 +82,22 @@ export function FeedbackSection({ slug }: FeedbackSectionProps) {
           <span>
             {TEXTS.common.no} {TEXTS.feedback.votes(stats.dislikes)}
           </span>
-        </button>
+        </motion.button>
       </div>
-    </div>
+
+      <AnimatePresence>
+        {submittedFeedback && (
+          <motion.p
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="text-sm text-muted-foreground mt-4"
+          >
+            {TEXTS.feedback.thankYou}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
