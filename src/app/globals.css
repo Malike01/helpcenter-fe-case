@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* Color Palette - Based on the Dark Mode concept provided in Figma */
+  /* Color Palette - Based on the Dark Mode */
   --background: #1a1a1a;        /* Main application background */
   --foreground: #f4f4f5;        /* Primary text color */
   

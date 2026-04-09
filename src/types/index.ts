@@ -4,11 +4,16 @@ export interface ArticleStats {
   dislikes: number;
 }
 
-export interface Article {
+export interface ArticleSummary {
   id: string;
   slug: string;
   title: string;
   summary: string;
+}
+
+export interface ArticleDetail {
+  content: string;
+  images: string[];
   stats: ArticleStats;
 }
 
@@ -16,19 +21,40 @@ export interface Category {
   id: string;
   title: string;
   icon: string;
-  items: Article[];
+  articles: ArticleSummary[];
+}
+
+export interface EnrichedArticle extends ArticleSummary {
+  categoryIcon: string;
+  categoryTitle: string;
+}
+
+export type ArticleDetailMap = Record<string, ArticleDetail>;
+
+export interface HelpCenterData {
+  categories: Category[];
+  articleDetails: ArticleDetailMap;
 }
 
 export interface HelpStore {
+  categories: Category[];
+  articleDetails: ArticleDetailMap;
+
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   filteredCategories: Category[];
-  allArticles: (Article & { categoryIcon: string; categoryTitle: string })[];
-  filteredArticles: (Article & {
-    categoryIcon: string;
-    categoryTitle: string;
-  })[];
+  allArticles: EnrichedArticle[];
+  filteredArticles: EnrichedArticle[];
   isSearching: boolean;
   setIsSearching: (isSearching: boolean) => void;
-  filterData: (query: string, categories: Category[]) => void;
+  filterData: (query: string) => void;
+
+  activeArticleSlug: string | null;
+  setActiveArticleSlug: (slug: string | null) => void;
+  getActiveArticleDetail: () => ArticleDetail | null;
+  getActiveArticleSummary: () => EnrichedArticle | null;
+  getActiveCategoryArticles: () => ArticleSummary[];
+  getActiveCategoryTitle: () => string;
+
+  submitFeedback: (slug: string, isPositive: boolean) => void;
 }
