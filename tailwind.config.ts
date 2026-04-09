@@ -25,6 +25,11 @@ const config: Config = {
           DEFAULT: "var(--muted)",
           foreground: "var(--muted-foreground)",
         },
+        surface: {
+          DEFAULT: "#3A3A3A",
+          hover: "#2a2a2a",
+          active: "#333333",
+        },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "sans-serif"],

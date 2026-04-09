@@ -1,14 +1,19 @@
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
-import { MobileHeader } from "@/components/layout/MobileHeader";
+import { Sidebar } from "@/components/layout/Sidebar";
 
 const inter = Inter({ 
   subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
   display: 'swap',
 });
+
+export const metadata = {
+  title: 'Yardım Merkezi - itemAVM',
+  description: 'itemAVM Yardım Merkezi',
+};
 
 export default function RootLayout({
   children,
@@ -21,15 +26,17 @@ export default function RootLayout({
         inter.variable, 
         "min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/30 flex flex-col"
       )}>
-        {/* Desktop Header (Full Width) */}
-        <Header />
-        
-        {/* Mobile Design Header Information */}
-        <MobileHeader />
 
-        <div className="flex flex-1 overflow-hidden">
+        {/* Header (Full Width) */}
+        <Header />
+
+        <div className="flex flex-1 overflow-hidden w-full mx-auto">
+          {/* Desktop Sidebar Area */}
+          <aside className="hidden md:flex flex-col w-[400px] shrink-0 border-r border-border h-full">
+            <Sidebar className="border-none w-full" />
+          </aside>
           {/* Main Content Area */}
-          <main className="flex-1 overflow-y-auto">
+          <main className="flex-1 overflow-y-auto flex flex-col items-center">
             {children}
           </main>
         </div>
