@@ -1,6 +1,6 @@
-import React from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface PaginationProps {
   currentPage: number;
@@ -9,30 +9,41 @@ interface PaginationProps {
   className?: string;
 }
 
-export function Pagination({ currentPage, totalPages, onPageChange, className }: PaginationProps) {
+export function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+  className,
+}: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const getPageNumbers = () => {
-    const pages = [];
+    const pages: number[] = [];
     const maxVisiblePages = 5;
-    
+
     if (totalPages <= maxVisiblePages) {
       for (let i = 1; i <= totalPages; i++) pages.push(i);
     } else {
       let start = Math.max(1, currentPage - 2);
       let end = Math.min(totalPages, start + maxVisiblePages - 1);
-      
+
       if (end === totalPages) {
         start = Math.max(1, end - maxVisiblePages + 1);
       }
-      
+
       for (let i = start; i <= end; i++) pages.push(i);
     }
     return pages;
   };
 
   return (
-    <nav className={cn("flex items-center justify-center gap-2 mt-12 mb-8", className)} aria-label="Pagination">
+    <nav
+      className={cn(
+        "flex items-center justify-center gap-2 mt-12 mb-8",
+        className,
+      )}
+      aria-label="Pagination"
+    >
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
@@ -49,9 +60,9 @@ export function Pagination({ currentPage, totalPages, onPageChange, className }:
             onClick={() => onPageChange(page)}
             className={cn(
               "w-11 h-11 rounded-xl border transition-all duration-200 font-semibold text-sm active:scale-95",
-              currentPage === page 
-                ? "bg-primary text-white border-primary shadow-lg shadow-primary/20" 
-                : "bg-card border-border text-muted-foreground hover:border-border/80 hover:bg-card-hover hover:text-foreground"
+              currentPage === page
+                ? "bg-primary text-white border-primary shadow-lg shadow-primary/20"
+                : "bg-card border-border text-muted-foreground hover:border-border/80 hover:bg-card-hover hover:text-foreground",
             )}
             aria-current={currentPage === page ? "page" : undefined}
           >
