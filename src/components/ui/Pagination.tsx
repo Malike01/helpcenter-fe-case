@@ -39,7 +39,7 @@ export function Pagination({
   return (
     <nav
       className={cn(
-        "flex items-center justify-center gap-2 mt-12 mb-8",
+        "flex items-center justify-center gap-1.5 md:gap-2 mt-12 mb-8 w-full px-2",
         className,
       )}
       aria-label="Pagination"
@@ -47,19 +47,19 @@ export function Pagination({
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="p-2.5 rounded-xl border border-border bg-card hover:bg-card-hover disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 active:scale-95"
+        className="p-2 md:p-2.5 rounded-xl border border-border bg-card hover:bg-card-hover disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 active:scale-95 shrink-0"
         aria-label="Previous page"
       >
         <ChevronLeft className="w-5 h-5 text-foreground" />
       </button>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 md:gap-2 overflow-x-auto no-scrollbar py-1">
         {getPageNumbers().map((page) => (
           <button
             key={page}
             onClick={() => onPageChange(page)}
             className={cn(
-              "w-11 h-11 rounded-xl border transition-all duration-200 font-semibold text-sm active:scale-95",
+              "w-10 h-10 md:w-11 md:h-11 rounded-xl border transition-all duration-200 font-semibold text-sm active:scale-95 shrink-0",
               currentPage === page
                 ? "bg-primary text-white border-primary shadow-lg shadow-primary/20"
                 : "bg-card border-border text-muted-foreground hover:border-border/80 hover:bg-card-hover hover:text-foreground",
@@ -74,7 +74,7 @@ export function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="p-2.5 rounded-xl border border-border bg-card hover:bg-card-hover disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 active:scale-95"
+        className="p-2 md:p-2.5 rounded-xl border border-border bg-card hover:bg-card-hover disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 active:scale-95 shrink-0"
         aria-label="Next page"
       >
         <ChevronRight className="w-5 h-5 text-foreground" />

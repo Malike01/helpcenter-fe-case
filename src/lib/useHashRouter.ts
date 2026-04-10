@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { useHelpStore } from "@/store/useHelpStore";
 
+/**
+ * Hash-based URL routing hook.
+ * Listens to `window.location.hash` natively.
+ *
+ * URL pattern: /yardim-merkezi#<slug>
+ */
 export function useHashRouter() {
+  const pathname = usePathname();
   const { activeArticleSlug, setActiveArticleSlug } = useHelpStore();
 
   useEffect(() => {
@@ -21,15 +29,14 @@ export function useHashRouter() {
   const navigateToArticle = useCallback(
     (slug: string) => {
       window.location.hash = slug;
-      setActiveArticleSlug(slug);
     },
-    [setActiveArticleSlug],
+    [],
   );
 
   const navigateToHome = useCallback(() => {
-    history.pushState(null, "", window.location.pathname);
+    window.history.pushState(null, "", pathname);
     setActiveArticleSlug(null);
-  }, [setActiveArticleSlug]);
+  }, [pathname, setActiveArticleSlug]);
 
   return {
     activeSlug: activeArticleSlug,

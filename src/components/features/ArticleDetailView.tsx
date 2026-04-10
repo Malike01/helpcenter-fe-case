@@ -1,14 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
-import { useHelpStore } from "@/store/useHelpStore";
-import { useHashRouter } from "@/lib/useHashRouter";
 import { TEXTS } from "@/constants";
 import { FeedbackSection } from "./FeedbackSection";
 import Image, { StaticImageData } from "next/image";
 import { CoverImage } from "@/assets/icons";
+import { useHashRouter } from "@/lib/useHashRouter";
+import { MergedArticle } from "@/types";
+import { getArticleBySlug } from "@/lib/data";
+import { ArticleSkeleton } from "../ui/ArticleSkeleton";
+import { NotFound } from "../ui/NotFound";
 
 const articleImageMap: Record<string, StaticImageData> = {
   "cover-image": CoverImage,
@@ -28,38 +31,36 @@ const childVariants = {
 };
 
 export function ArticleDetailView() {
-  const { navigateToHome, activeSlug } = useHashRouter();
-  const { getActiveArticleDetail, getActiveArticleSummary } = useHelpStore();
+  const { activeSlug, navigateToHome } = useHashRouter();
+  const [article, setArticle] = useState<MergedArticle | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const detail = getActiveArticleDetail();
-  const summary = getActiveArticleSummary();
+  useEffect(() => {
+    async function fetchArticleData() {
+      if (!activeSlug) return;
 
-  if (!detail || !summary) {
+      setIsLoading(true);
+      const data = await getArticleBySlug(activeSlug);
+      setArticle(data);
+      setIsLoading(false);
+    }
+
+    fetchArticleData();
+  }, [activeSlug]);
+
+  if (isLoading) return <ArticleSkeleton />;
+
+  if (!article)
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-7xl mx-auto px-6 py-12 flex flex-col items-center text-center"
-      >
-        <h2 className="text-xl font-semibold text-foreground mb-4">
-          {TEXTS.articleDetail.articleNotFound}
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          {TEXTS.articleDetail.goBackToHome}
-        </p>
-        <button
-          onClick={navigateToHome}
-          className="flex items-center gap-2 bg-card border border-border hover:bg-card-hover px-5 py-2.5 rounded-lg text-foreground transition-colors"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          <span>{TEXTS.common.goBack}</span>
-        </button>
-      </motion.div>
+      <NotFound
+        title={TEXTS.articleDetail.articleNotFound}
+        description={TEXTS.articleDetail.goBackToHome}
+        buttonText={TEXTS.common.goBack}
+        onAction={navigateToHome}
+      />
     );
-  }
 
-  const resolvedImages = detail.images
+  const resolvedImages = article.images
     .map((key) => articleImageMap[key])
     .filter(Boolean);
 
@@ -70,24 +71,27 @@ export function ArticleDetailView() {
       animate="visible"
       className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8"
     >
-      <motion.button
+      <button onClick={navigateToHome}>
+        <motion.div
+          variants={childVariants}
+          whileHover={{ x: -4 }}
+          whileTap={{ scale: 0.97 }}
+          className="inline-flex flex-row items-center cursor-pointer gap-2 bg-card border border-border hover:bg-card-hover px-5 py-2.5 rounded-lg text-foreground transition-colors mb-8 text-sm font-medium"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          <span>{TEXTS.common.goBack}</span>
+        </motion.div>
+      </button>
+      <motion.div
         variants={childVariants}
-        whileHover={{ x: -4 }}
-        whileTap={{ scale: 0.97 }}
-        onClick={navigateToHome}
-        className="flex items-center gap-2 bg-card border border-border hover:bg-card-hover px-5 py-2.5 rounded-lg text-foreground transition-colors mb-8 text-sm font-medium"
+        className="bg-card rounded-2xl p-8 border border-border"
       >
-        <ChevronLeft className="w-4 h-4" />
-        <span>{TEXTS.common.goBack}</span>
-      </motion.button>
-
-      <motion.div variants={childVariants} className="bg-card rounded-2xl p-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
-          {summary.title}
+          {article.title}
         </h1>
 
         <div className="text-muted-foreground text-[15px] leading-relaxed whitespace-pre-line mb-8">
-          {detail.content}
+          {article.content}
         </div>
 
         {resolvedImages.length > 0 && (
@@ -102,7 +106,7 @@ export function ArticleDetailView() {
               >
                 <Image
                   src={imgSrc}
-                  alt={`${summary.title} - ${index + 1}`}
+                  alt={`${article.title} - ${index + 1}`}
                   width={1200}
                   height={600}
                   className="w-full h-auto object-cover"
@@ -111,18 +115,20 @@ export function ArticleDetailView() {
             ))}
           </motion.div>
         )}
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
+            {article.title}
+          </h1>
 
-        <motion.div variants={childVariants} className="mt-4 mb-8">
-          <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4">
-            {summary.title}
-          </h2>
-          <p className="text-muted-foreground text-[15px] leading-relaxed">
-            {detail.content.split("\n\n")[0]}
-          </p>
-        </motion.div>
+          <div className="text-muted-foreground text-[15px] leading-relaxed whitespace-pre-line mb-8">
+            {article.content}
+          </div>
+        </div>
       </motion.div>
 
-      <FeedbackSection initialStats={detail.stats} />
+      <FeedbackSection
+        initialStats={article.stats || { views: 0, likes: 0, dislikes: 0 }}
+      />
     </motion.div>
   );
 }
