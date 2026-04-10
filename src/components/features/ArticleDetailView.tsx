@@ -69,7 +69,7 @@ export function ArticleDetailView() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-16"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-16"
     >
       <button onClick={navigateToHome}>
         <motion.div

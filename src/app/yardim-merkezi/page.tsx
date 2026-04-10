@@ -30,7 +30,7 @@ export default function YardimMerkeziPage() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.25, ease: "easeInOut" }}
-          className="w-full max-w-7xl mx-auto flex flex-col items-center py-12 px-4 min-h-full"
+          className="w-full max-w-7xl mx-auto flex flex-col items-center py-4 px-4 min-h-full"
         >
           <HelpCenterHero />
           <HelpCenterContent />
