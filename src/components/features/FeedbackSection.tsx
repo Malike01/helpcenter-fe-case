@@ -36,7 +36,7 @@ export function FeedbackSection({ initialStats }: FeedbackSectionProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
-      className="w-full bg-card border border-border rounded-2xl p-8 text-center mt-8"
+      className="w-full bg-card border border-border rounded-2xl p-8 text-center mt-12"
     >
       <h3 className="text-lg font-bold text-foreground mb-2">
         {TEXTS.feedback.usefulQuestion}

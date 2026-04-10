@@ -13,7 +13,7 @@ export function ArticleCardSkeleton({ index }: ArticleCardSkeletonProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl w-full h-[260px]"
+      className="flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl w-full h-full"
     >
       <div className="w-12 h-12 bg-muted rounded-full mb-4 animate-pulse" />
       <div className="w-3/4 h-5 bg-muted rounded mb-3 animate-pulse" />

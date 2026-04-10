@@ -9,6 +9,7 @@ import { iconMap } from "@/constants";
 
 interface ArticleCardProps {
   article: ArticleSummary;
+  categoryTitle: string;
   categoryIcon: string;
   className?: string;
 }
@@ -35,6 +36,7 @@ const StatPill = ({
 
 export function ArticleCard({
   article,
+  categoryTitle,
   categoryIcon,
   className,
 }: ArticleCardProps) {
@@ -59,7 +61,7 @@ export function ArticleCard({
       whileTap={{ scale: 0.98 }}
       onClick={() => navigateToArticle(article.slug)}
       className={cn(
-        "flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full",
+        "flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full h-full",
         className,
       )}
     >
@@ -76,7 +78,7 @@ export function ArticleCard({
       </div>
 
       <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-1">
-        {article.title}
+        {categoryTitle}
       </h3>
 
       <p className="text-sm text-muted-foreground line-clamp-3 mb-6 leading-relaxed px-2">
