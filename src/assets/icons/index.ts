@@ -4,6 +4,7 @@ import PlayIcon from "./sidebar/play.png";
 import VerifiedShieldIcon from "./sidebar/verified-shield.png";
 import QuestionIcon from "./help-center/question.png";
 import CoverImage from "./article/cover-image.png";
+import CategoriesIcon from "./sidebar/categories.png";
 
 export {
   LiveStatusIcon,
@@ -12,4 +13,5 @@ export {
   VerifiedShieldIcon,
   QuestionIcon,
   CoverImage,
+  CategoriesIcon,
 };

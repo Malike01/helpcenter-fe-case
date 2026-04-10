@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Grid, ChevronDown, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TEXTS } from "@/constants";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { useHelpStore } from "@/store/useHelpStore";
 import { SearchBar } from "@/components/ui/SearchBar";
+import Image from "next/image";
+import { CategoriesIcon } from "@/assets/icons";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,7 +45,13 @@ export function Header() {
 
         <div className="px-4 py-3 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Grid className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+            <Image
+              src={CategoriesIcon}
+              alt="Categories"
+              width={20}
+              height={20}
+              className="w-5 h-5 text-emerald-500"
+            />
             <span className="font-semibold text-foreground">
               {TEXTS.common.categories}
             </span>
@@ -80,7 +88,13 @@ export function Header() {
           >
             <div className="flex items-center justify-between p-4 border-b border-border bg-background shrink-0">
               <div className="flex items-center gap-3">
-                <Grid className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+                <Image
+                  src={CategoriesIcon}
+                  alt="Categories"
+                  width={20}
+                  height={20}
+                  className="w-5 h-5 text-emerald-500"
+                />
                 <span className="font-semibold text-foreground">
                   {TEXTS.common.categories}
                 </span>
