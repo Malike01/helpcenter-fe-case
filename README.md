@@ -2,6 +2,11 @@
 
 Kullanıcıların sık sorulan sorulara göz atabileceği, kategorilere göre makalelere erişebileceği ve makale detaylarını inceleyebileceği bir **Yardım Merkezi** uygulaması.
 
+![Ana Ekran](public/docs/main-page.png)
+![Makale Detay Ekranı](public/docs/article-detail.png)
+
+[Canlı Demo](https://helpcenter-fe-case.vercel.app/yardim-merkezi)
+
 ---
 
 ## Kurulum
@@ -112,4 +117,5 @@ Filtreleme, makale seçimi ve arama state'i için **Zustand** kullanılmıştır
 - Sidebar ve Mobil Drawer animasyonları **Framer Motion** ile akıcı hale getirilmiştir.
 - Proje responsive olup, mobil cihazlarda optimize edilmiş bir deneyim sunar.
 - GitHub Actions ile CI/CD süreçleri (build, type-check) otomatiğe bağlanmıştır.
+- Loading state'i için **Skeleton** bileşenleri kullanılmıştır.
 - Daha fazla teknik detay için [SDD.md](SDD.md) dosyasını inceleyebilirsiniz.
