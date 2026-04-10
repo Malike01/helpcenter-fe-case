@@ -20,7 +20,7 @@ export function SearchBar({ className }: { className?: string }) {
     }, 400);
 
     return () => clearTimeout(handler);
-  }, [localQuery, setSearchQuery, filterData, setIsSearching]);
+  }, [localQuery, setSearchQuery, setIsSearching]);
 
   // Keep local sync if global changes outside
   useEffect(() => {

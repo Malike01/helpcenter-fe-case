@@ -1,3 +1,11 @@
+import {
+  CancelIcon,
+  LiveStatusIcon,
+  PlayIcon,
+  VerifiedShieldIcon,
+} from "@/assets/icons";
+import { StaticImageData } from "next/image";
+
 export const TEXTS = {
   // General and repetitive words
   common: {
@@ -20,7 +28,8 @@ export const TEXTS = {
   // Related to feedback or survey areas
   feedback: {
     usefulQuestion: "Bu İçeriği Faydalı Buldunuz mu?",
-    description: "Lorem ipsum color Lorem ipsum color Lorem ipsum color",
+    description:
+      "Geri bildiriminiz, içeriği daha iyi hale getirmemize yardımcı olur.",
     votes: (count: number) => `(${count})`,
     thankYou: "Geri bildiriminiz için teşekkürler!",
   },
@@ -32,3 +41,10 @@ export const TEXTS = {
     goBackToHome: "Ana sayfaya dönün ve yardım konularına göz atın.",
   },
 } as const;
+
+export const iconMap: Record<string, StaticImageData> = {
+  signal: LiveStatusIcon,
+  shield: VerifiedShieldIcon,
+  play: PlayIcon,
+  cross: CancelIcon,
+};

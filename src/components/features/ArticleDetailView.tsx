@@ -1,14 +1,17 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import { TEXTS } from "@/constants";
 import { FeedbackSection } from "./FeedbackSection";
 import Image, { StaticImageData } from "next/image";
 import { CoverImage } from "@/assets/icons";
-import type { MergedArticle } from "@/lib/data";
 import { useHashRouter } from "@/lib/useHashRouter";
+import { MergedArticle } from "@/types";
+import { getArticleBySlug } from "@/lib/data";
+import { ArticleSkeleton } from "../ui/ArticleSkeleton";
+import { NotFound } from "../ui/NotFound";
 
 const articleImageMap: Record<string, StaticImageData> = {
   "cover-image": CoverImage,
@@ -27,37 +30,35 @@ const childVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
-export function ArticleDetailView({
-  article,
-}: {
-  article: MergedArticle | null;
-}) {
-  const { navigateToHome } = useHashRouter();
+export function ArticleDetailView() {
+  const { activeSlug, navigateToHome } = useHashRouter();
+  const [article, setArticle] = useState<MergedArticle | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  if (!article) {
+  useEffect(() => {
+    async function fetchArticleData() {
+      if (!activeSlug) return;
+
+      setIsLoading(true);
+      const data = await getArticleBySlug(activeSlug);
+      setArticle(data);
+      setIsLoading(false);
+    }
+
+    fetchArticleData();
+  }, [activeSlug]);
+
+  if (isLoading) return <ArticleSkeleton />;
+
+  if (!article)
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-7xl mx-auto px-6 py-12 flex flex-col items-center text-center"
-      >
-        <h2 className="text-xl font-semibold text-foreground mb-4">
-          {TEXTS.articleDetail.articleNotFound}
-        </h2>
-        <p className="text-muted-foreground mb-8">
-          {TEXTS.articleDetail.goBackToHome}
-        </p>
-        <button
-          onClick={navigateToHome}
-          className="flex items-center gap-2 bg-card border border-border hover:bg-card-hover px-5 py-2.5 rounded-lg text-foreground transition-colors"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          <span>{TEXTS.common.goBack}</span>
-        </button>
-      </motion.div>
+      <NotFound
+        title={TEXTS.articleDetail.articleNotFound}
+        description={TEXTS.articleDetail.goBackToHome}
+        buttonText={TEXTS.common.goBack}
+        onAction={navigateToHome}
+      />
     );
-  }
 
   const resolvedImages = article.images
     .map((key) => articleImageMap[key])
@@ -81,7 +82,10 @@ export function ArticleDetailView({
           <span>{TEXTS.common.goBack}</span>
         </motion.div>
       </button>
-      <motion.div variants={childVariants} className="bg-card rounded-2xl p-8">
+      <motion.div
+        variants={childVariants}
+        className="bg-card rounded-2xl p-8 border border-border"
+      >
         <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
           {article.title}
         </h1>
@@ -111,15 +115,15 @@ export function ArticleDetailView({
             ))}
           </motion.div>
         )}
-
-        <motion.div variants={childVariants} className="mt-4 mb-8">
-          <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
             {article.title}
-          </h2>
-          <p className="text-muted-foreground text-[15px] leading-relaxed">
-            {article.content.split("\n\n")[0]}
-          </p>
-        </motion.div>
+          </h1>
+
+          <div className="text-muted-foreground text-[15px] leading-relaxed whitespace-pre-line mb-8">
+            {article.content}
+          </div>
+        </div>
       </motion.div>
 
       <FeedbackSection

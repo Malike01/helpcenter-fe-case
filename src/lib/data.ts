@@ -1,5 +1,12 @@
+"use server";
+
 import data from "@/mock/helpCenterData.json";
-import { Category, ArticleSummary, ArticleDetail } from "@/types";
+import {
+  Category,
+  ArticleSummary,
+  ArticleDetail,
+  MergedArticle,
+} from "@/types";
 
 /**
  * Returns all categories along with their basic article summaries.
@@ -8,18 +15,6 @@ export async function getCategories(): Promise<Category[]> {
   // Simulating an async database call
   return data.categories as Category[];
 }
-
-export type MergedArticle = {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  categoryId: string;
-  content: string;
-  images: string[];
-  stats?: ArticleSummary["stats"];
-  categoryIcon: string;
-};
 
 /**
  * Finds an article by slug. Fetches the heavy details from articleDetails

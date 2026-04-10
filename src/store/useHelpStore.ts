@@ -6,13 +6,11 @@ import type {
   EnrichedArticle,
   ArticleSummary,
   HelpCenterData,
+  MergedArticle,
 } from "@/types";
 
 const data = helpCenterData as HelpCenterData;
 
-/**
- * This allows the homepage grid to display articles in a flat list.
- */
 const enrichArticles = (categories: Category[]): EnrichedArticle[] => {
   return categories.flatMap((category) =>
     category.articles.map((article) => ({
@@ -24,6 +22,20 @@ const enrichArticles = (categories: Category[]): EnrichedArticle[] => {
 };
 
 const initialAllArticles = enrichArticles(data.categories);
+
+/**
+ * Pre-computed slug → EnrichedArticle index for O(1) lookups.
+ */
+const articleBySlugMap = new Map<string, EnrichedArticle>(
+  initialAllArticles.map((a) => [a.slug, a]),
+);
+
+const categoryByArticleSlugMap = new Map<string, Category>();
+for (const category of data.categories) {
+  for (const article of category.articles) {
+    categoryByArticleSlugMap.set(article.slug, category);
+  }
+}
 
 export const useHelpStore = create<HelpStore>((set, get) => ({
   // Data
@@ -44,12 +56,12 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
   setIsSearching: (isSearching: boolean) => set({ isSearching }),
 
   filterData: (query: string) => {
-    const { categories } = get();
+    const { categories, allArticles } = get();
 
     if (!query.trim()) {
       set({
         filteredCategories: categories,
-        filteredArticles: enrichArticles(categories),
+        filteredArticles: allArticles,
         isSearching: false,
       });
       return;
@@ -84,9 +96,8 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
       [],
     );
 
-    // Filter articles for grid view
-    const allEnriched = enrichArticles(categories);
-    const newFilteredArticles = allEnriched.filter(
+    // Filter articles for grid view — uses pre-computed allArticles instead of re-enriching
+    const newFilteredArticles = allArticles.filter(
       (article) =>
         article.title.toLowerCase().includes(lowerQuery) ||
         article.summary.toLowerCase().includes(lowerQuery) ||
@@ -114,31 +125,43 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
   },
 
   getActiveArticleSummary: () => {
-    const { activeArticleSlug, allArticles } = get();
+    const { activeArticleSlug } = get();
     if (!activeArticleSlug) return null;
-    return (
-      allArticles.find((article) => article.slug === activeArticleSlug) ?? null
-    );
+    return articleBySlugMap.get(activeArticleSlug) ?? null;
   },
 
   getActiveCategoryArticles: (): ArticleSummary[] => {
-    const { activeArticleSlug, categories } = get();
+    const { activeArticleSlug } = get();
     if (!activeArticleSlug) return [];
-
-    const category = categories.find((c) =>
-      c.articles.some((a) => a.slug === activeArticleSlug),
-    );
-    return category?.articles ?? [];
+    return categoryByArticleSlugMap.get(activeArticleSlug)?.articles ?? [];
   },
 
   getActiveCategoryTitle: (): string => {
-    const { activeArticleSlug, categories } = get();
+    const { activeArticleSlug } = get();
     if (!activeArticleSlug) return "";
-
-    const category = categories.find((c) =>
-      c.articles.some((a) => a.slug === activeArticleSlug),
-    );
-    return category?.title ?? "";
+    return categoryByArticleSlugMap.get(activeArticleSlug)?.title ?? "";
   },
 
+  getActiveMergedArticle: (): MergedArticle | null => {
+    const { activeArticleSlug, articleDetails } = get();
+    if (!activeArticleSlug) return null;
+
+    const summary = articleBySlugMap.get(activeArticleSlug);
+    const detail = articleDetails[activeArticleSlug];
+    if (!summary || !detail) return null;
+
+    const category = categoryByArticleSlugMap.get(activeArticleSlug);
+
+    return {
+      id: summary.id,
+      slug: summary.slug,
+      title: summary.title,
+      summary: summary.summary,
+      categoryId: category?.id ?? "",
+      categoryIcon: summary.categoryIcon,
+      content: detail.content,
+      images: detail.images,
+      stats: summary.stats,
+    };
+  },
 }));

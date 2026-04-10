@@ -59,18 +59,18 @@ npm run dev
 ```
 src/
 ├── app/                    # Next.js App Router sayfaları
-│   ├── yardim-merkezi/     # Ana sayfa ve makale detay (hash routing)
+│   ├── yardim-merkezi/     # Ana sayfa ve makale detay (Hash-Based Routing)
 │   ├── layout.tsx          # Root layout (Header + Sidebar + Main)
 │   └── globals.css         # CSS değişkenleri ve global stiller
 ├── assets/                 # Statik görseller ve ikonlar
 ├── components/
-│   ├── features/           # İş mantığı bileşenleri (ArticleDetailView, FeedbackSection)
+│   ├── features/           # İş mantığı bileşenleri (ArticleDetailView, HelpCenterContent, HelpCenterHero)
 │   ├── layout/             # Yapısal bileşenler (Header, Sidebar)
 │   └── ui/                 # Yeniden kullanılabilir UI bileşenleri (ArticleCard, Pagination, SearchBar)
 ├── constants/              # Statik metinler (TEXTS)
-├── lib/                    # Utility fonksiyonları ve custom hook'lar
+├── lib/                    # Utility fonksiyonları ve custom hook'lar (useHashRouter)
 ├── mock/                   # JSON veri kaynağı
-├── store/                  # Zustand store
+├── store/                  # Zustand store (useHelpStore)
 └── types/                  # TypeScript tip tanımları
 ```
 
@@ -78,53 +78,34 @@ src/
 
 ## Alınan Kararlar
 
-### 1. Performans Odaklı Veri Çekimi ve Dinamik Routing
+### 1. Hash-Based URL Routing
 
-Makale detay sayfaları için eski hash tabanlı yapı yerine Next.js **App Router Dinamik Routing (`/yardim-merkezi/[slug]`)** yapısına geçilmiştir.
+Uygulama, tek bir sayfa yapısı içerisinde (Single Page Application deneyimi) yüksek performanslı bir routing mekanizması kullanır.
 
-- **Neden:** Performans optimizasyonu amacıyla ana sayfada yalnızca kategori ve özet (summary) bilgileri yüklenir. Kullanıcı ilgili makaleye tıkladığında, sadece o makalenin detay içeriği çekilerek gereksiz veri yüklemesinin önüne geçilir.
-- **Uygulama:** `useHashRouter` hook'u (eski uyumluluk için aynı isimde bırakılmıştır) Next.js `useRouter` ile entegre edilmiştir.
+- **Neden:** Makale geçişlerinde tam sayfa yenilemesini (full page reload) önlemek ve Next.js'in App Router avantajlarını korurken fragment bazlı state yönetimini (`id` bazlı linkleme) sağlamak için tercih edildi.
+- **Uygulama:** `useHashRouter` custom hook'u geliştirildi. Bu hook:
+  - `window.location.hash` değerini dinleyerek global store'daki `activeArticleSlug`'ı günceller.
+  - `router.push` yerine URL hash'ini manipüle ederek tarayıcı geçmişini (history) korur.
+  - Paylaşılabilir URL desteği sağlar (Örn: `/yardim-merkezi#hesap-guvenligi`).
 
-### 2. Veri Yapısı: Summary vs Detail Ayrımı
+### 2. Performans Odaklı Veri Çekimi
 
-JSON veri dosyası iki katmanlı olarak tasarlandı:
+- **Summary Model:** Ana sayfada yalnızca kategori ve özet (summary) bilgileri yüklenir.
+- **Hydration Model:** Kullanıcı ilgili makaleye tıklandığında, sadece o makalenin detay içeriği (`content`, `images`) çekilerek gereksiz veri yüklemesinin önüne geçilir.
+- **Server Components:** Statik bölümler (Hero, static text) Server Component olarak render edilerek JS bundle boyutu optimize edilmiştir.
 
-- **`categories`** → Yalnızca `id`, `slug`, `title`, `summary` (hafif veri)
-- **`articleDetails`** → `content`, `images`, `stats` (ağır veri, slug ile erişilir)
+### 3. State Yönetimi: Zustand
 
-**Neden:** Ana sayfa yüklenirken tüm makale içeriklerinin çekilmesine gerek yok. İlgili makaleye gidince routing parametreleri kullanılarak sadece ilgili makalenin detayına erişilir. Bu ayrım performans kazancı sağlar.
-
-### 3. Feedback Bileşeninde Local State
-
-"Bu İçeriği Faydalı Buldunuz mu?" bölümü global store yerine **local state** ile yönetilir.
-
-- **Neden:** Feedback verisi yalnızca o sayfada geçerli, diğer bileşenlerle paylaşılmasına gerek yok. Local state kullanmak gereksiz re-render'ları önler ve bileşeni izole tutar.
-- **Uygulama:** `FeedbackSection`, `initialStats` prop'u ile başlatılır ve `useState` ile like/dislike sayaçlarını yönetir.
-
-### 4. Görsel Yönetimi: Image Map Pattern
-
-JSON dosyasında görseller dosya yolu yerine **tanımlayıcı key** (`"cover-image"`) olarak saklanır. Component tarafında bu key'ler import edilmiş statik asset'lere (`articleImageMap`) çözümlenir.
-
-- **Neden:** Next.js `Image` bileşeni statik import'lar ile webpack optimizasyonundan (boyut optimizasyonu, lazy loading) faydalanır. JSON'da dosya yolu saklamak bu optimizasyonları devre dışı bırakırdı.
-
-### 5. Statik Metinlerin Merkezileştirilmesi
-
-Tüm UI metinleri `constants/index.ts` dosyasında `TEXTS` objesi altında tutulur.
-
-- **Neden:** Hardcoded string'ler önlenir, olası bir i18n entegrasyonuna zemin hazırlanır ve metin değişiklikleri tek noktadan yönetilir.
-
-### 6. Skeleton ve Loading Yönetimi
-
-- Arama sırasında debounce (400ms) uygulanır ve skeleton kartlar gösterilir.
-- `AnimatePresence mode="wait"` ile skeleton → içerik → boş sonuç geçişleri animasyonlu yapılır.
-- Her skeleton kartı staggered delay ile cascade efekti oluşturur.
+Filtreleme, makale seçimi ve arama state'i için **Zustand** kullanılmıştır.
+- **Senkronizasyon:** Arama çubuğu (Header ve Sidebar) tek bir store üzerinden senkronize çalışır.
+- **Selector Pattern:** Store içindeki veriye erişirken selector'lar kullanılarak gereksiz re-render'lar minimuma indirgenmiştir.
 
 ---
 
 ## Notlar
 
-- Uygulama **dark mode** teması üzerine kurulmuştur. Renk paleti CSS custom properties ile yönetilir (`globals.css`).
-- Mock veri `src/mock/helpCenterData.json` dosyasında tutulur. Gerçek bir API entegrasyonunda bu dosya bir API çağrısı ile değiştirilmelidir.
-- Sidebar accordion animasyonları **Framer Motion** `AnimatePresence` ile yönetilir.
-- Proje **responsive** tasarıma sahiptir. Mobil görünümde sidebar, hamburger menü drawer olarak açılır.
-- GitHub Actions ile her push ve PR'da **type-check** ve **build** adımları otomatik çalışır.
+- Uygulama **dark mode** teması üzerine kurulmuştur.
+- Mock veri `src/mock/helpCenterData.json` dosyasında tutulur.
+- Sidebar ve Mobil Drawer animasyonları **Framer Motion** ile akıcı hale getirilmiştir.
+- Proje **fully responsive** olup, mobil cihazlarda optimize edilmiş bir deneyim sunar.
+- GitHub Actions ile CI/CD süreçleri (build, lint, type-check) otomatiğe bağlanmıştır.

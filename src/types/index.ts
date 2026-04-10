@@ -55,4 +55,17 @@ export interface HelpStore {
   getActiveArticleSummary: () => EnrichedArticle | null;
   getActiveCategoryArticles: () => ArticleSummary[];
   getActiveCategoryTitle: () => string;
+  getActiveMergedArticle: () => MergedArticle | null;
 }
+
+export type MergedArticle = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  categoryId: string;
+  content: string;
+  images: string[];
+  stats?: ArticleSummary["stats"];
+  categoryIcon: string;
+};

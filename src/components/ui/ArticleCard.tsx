@@ -1,22 +1,11 @@
 import React from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { Eye, ThumbsUp, ThumbsDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ArticleSummary } from "@/types";
-
-import LiveStatusIcon from "@/assets/icons/sidebar/live-status.png";
-import CancelIcon from "@/assets/icons/sidebar/cancel.png";
-import VerifiedShieldIcon from "@/assets/icons/sidebar/verified-shield.png";
-import PlayIcon from "@/assets/icons/sidebar/play.png";
 import { motion } from "framer-motion";
 import { useHashRouter } from "@/lib/useHashRouter";
-
-const iconMap: Record<string, StaticImageData> = {
-  signal: LiveStatusIcon,
-  shield: VerifiedShieldIcon,
-  play: PlayIcon,
-  cross: CancelIcon,
-};
+import { iconMap } from "@/constants";
 
 interface ArticleCardProps {
   article: ArticleSummary;
