@@ -39,7 +39,7 @@ export function Pagination({
   return (
     <nav
       className={cn(
-        "flex items-center justify-center gap-1.5 md:gap-2 mt-12 mb-8 w-full px-2",
+        "flex items-center justify-center gap-1.5 md:gap-2 mt-6 mb-1 w-full px-2",
         className,
       )}
       aria-label="Pagination"

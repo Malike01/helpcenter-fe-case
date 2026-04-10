@@ -9,7 +9,7 @@ import { ArticleCardSkeleton } from "@/components/ui/ArticleCardSkeleton";
 import { Pagination } from "@/components/ui/Pagination";
 import type { EnrichedArticle } from "@/types";
 
-const ITEMS_PER_PAGE = 8;
+const ITEMS_PER_PAGE = 9;
 
 const gridContainerVariants = {
   hidden: { opacity: 0 },
@@ -30,8 +30,10 @@ const gridItemVariants = {
 };
 
 export function HelpCenterContent() {
-  const { filteredArticles, isSearching } = useHelpStore();
   const [currentPage, setCurrentPage] = React.useState(1);
+
+  const filteredArticles = useHelpStore((s) => s.filteredArticles);
+  const isSearching = useHelpStore((s) => s.isSearching);
 
   React.useEffect(() => {
     setCurrentPage(1);
@@ -54,7 +56,7 @@ export function HelpCenterContent() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+            className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4"
           >
             {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
               <ArticleCardSkeleton key={i} index={i} />
@@ -66,7 +68,7 @@ export function HelpCenterContent() {
             variants={gridContainerVariants}
             initial="hidden"
             animate="visible"
-            className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+            className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4"
           >
             {currentArticles.map((item: EnrichedArticle, index: number) => {
               const articleData = item;
@@ -76,8 +78,13 @@ export function HelpCenterContent() {
                 <motion.div
                   key={`${articleData.id}-${index}`}
                   variants={gridItemVariants}
+                  className="flex"
                 >
-                  <ArticleCard article={articleData} categoryIcon={iconData} />
+                  <ArticleCard
+                    article={articleData}
+                    categoryIcon={iconData}
+                    className="flex-1"
+                  />
                 </motion.div>
               );
             })}

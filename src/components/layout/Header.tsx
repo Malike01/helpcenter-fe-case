@@ -12,7 +12,7 @@ import { CategoriesIcon } from "@/assets/icons";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { activeArticleSlug } = useHelpStore();
+  const activeArticleSlug = useHelpStore((s) => s.activeArticleSlug);
 
   useEffect(() => {
     setMenuOpen(false);

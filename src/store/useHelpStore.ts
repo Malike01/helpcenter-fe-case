@@ -4,45 +4,39 @@ import type {
   Category,
   HelpStore,
   EnrichedArticle,
-  ArticleSummary,
   HelpCenterData,
-  MergedArticle,
 } from "@/types";
 
 const data = helpCenterData as HelpCenterData;
 
-const enrichArticles = (categories: Category[]): EnrichedArticle[] => {
-  return categories.flatMap((category) =>
+/**
+ * Enriches flat articles with their parent category metadata.
+ */
+const enrichArticles = (categories: Category[]): EnrichedArticle[] =>
+  categories.flatMap((category) =>
     category.articles.map((article) => ({
       ...article,
       categoryIcon: category.icon,
       categoryTitle: category.title,
     })),
   );
-};
 
 const initialAllArticles = enrichArticles(data.categories);
 
 /**
- * Pre-computed slug → EnrichedArticle index for O(1) lookups.
+ * Cache for filterData to prevent redundant computations
+ * on identical queries.
  */
-const articleBySlugMap = new Map<string, EnrichedArticle>(
-  initialAllArticles.map((a) => [a.slug, a]),
-);
-
-const categoryByArticleSlugMap = new Map<string, Category>();
-for (const category of data.categories) {
-  for (const article of category.articles) {
-    categoryByArticleSlugMap.set(article.slug, category);
-  }
-}
+let lastFilterQuery = "";
+let lastFilteredCategories: Category[] = data.categories;
+let lastFilteredArticles: EnrichedArticle[] = initialAllArticles;
 
 export const useHelpStore = create<HelpStore>((set, get) => ({
-  // Data
+  // ─── Static Data ───────────────────────────────────────────
   categories: data.categories,
   articleDetails: data.articleDetails,
 
-  // Search
+  // ─── Search State ──────────────────────────────────────────
   searchQuery: "",
   filteredCategories: data.categories,
   allArticles: initialAllArticles,
@@ -55,10 +49,31 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
 
   setIsSearching: (isSearching: boolean) => set({ isSearching }),
 
+  /**
+   * Filters categories and articles by query string.
+   * Uses a query-level cache to skip computation when the same query is applied.
+   * Pre-computes lowercased query once instead of per-item.
+   */
   filterData: (query: string) => {
+    const trimmedQuery = query.trim();
+
+    // Cache hit — skip computation entirely
+    if (trimmedQuery === lastFilterQuery) {
+      set({
+        filteredCategories: lastFilteredCategories,
+        filteredArticles: lastFilteredArticles,
+        isSearching: false,
+      });
+      return;
+    }
+
     const { categories, allArticles } = get();
 
-    if (!query.trim()) {
+    if (!trimmedQuery) {
+      lastFilterQuery = "";
+      lastFilteredCategories = categories;
+      lastFilteredArticles = allArticles;
+
       set({
         filteredCategories: categories,
         filteredArticles: allArticles,
@@ -67,14 +82,13 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
       return;
     }
 
-    const lowerQuery = query.toLowerCase();
+    const lowerQuery = trimmedQuery.toLowerCase();
 
     // Filter categories: keep category if its title matches OR any of its articles match
     const newFilteredCategories = categories.reduce<Category[]>(
       (acc, category) => {
-        const categoryMatches = category.title
-          .toLowerCase()
-          .includes(lowerQuery);
+        const categoryTitleLower = category.title.toLowerCase();
+        const categoryMatches = categoryTitleLower.includes(lowerQuery);
 
         const matchingArticles = category.articles.filter(
           (article) =>
@@ -96,13 +110,18 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
       [],
     );
 
-    // Filter articles for grid view — uses pre-computed allArticles instead of re-enriching
+    // Filter articles for grid view
     const newFilteredArticles = allArticles.filter(
       (article) =>
         article.title.toLowerCase().includes(lowerQuery) ||
         article.summary.toLowerCase().includes(lowerQuery) ||
         article.categoryTitle.toLowerCase().includes(lowerQuery),
     );
+
+    // Update cache
+    lastFilterQuery = trimmedQuery;
+    lastFilteredCategories = newFilteredCategories;
+    lastFilteredArticles = newFilteredArticles;
 
     set({
       filteredCategories: newFilteredCategories,
@@ -111,57 +130,10 @@ export const useHelpStore = create<HelpStore>((set, get) => ({
     });
   },
 
-  // Article detail view
+  // ─── Navigation State ──────────────────────────────────────
   activeArticleSlug: null,
 
   setActiveArticleSlug: (slug: string | null) => {
     set({ activeArticleSlug: slug });
-  },
-
-  getActiveArticleDetail: () => {
-    const { activeArticleSlug, articleDetails } = get();
-    if (!activeArticleSlug) return null;
-    return articleDetails[activeArticleSlug] ?? null;
-  },
-
-  getActiveArticleSummary: () => {
-    const { activeArticleSlug } = get();
-    if (!activeArticleSlug) return null;
-    return articleBySlugMap.get(activeArticleSlug) ?? null;
-  },
-
-  getActiveCategoryArticles: (): ArticleSummary[] => {
-    const { activeArticleSlug } = get();
-    if (!activeArticleSlug) return [];
-    return categoryByArticleSlugMap.get(activeArticleSlug)?.articles ?? [];
-  },
-
-  getActiveCategoryTitle: (): string => {
-    const { activeArticleSlug } = get();
-    if (!activeArticleSlug) return "";
-    return categoryByArticleSlugMap.get(activeArticleSlug)?.title ?? "";
-  },
-
-  getActiveMergedArticle: (): MergedArticle | null => {
-    const { activeArticleSlug, articleDetails } = get();
-    if (!activeArticleSlug) return null;
-
-    const summary = articleBySlugMap.get(activeArticleSlug);
-    const detail = articleDetails[activeArticleSlug];
-    if (!summary || !detail) return null;
-
-    const category = categoryByArticleSlugMap.get(activeArticleSlug);
-
-    return {
-      id: summary.id,
-      slug: summary.slug,
-      title: summary.title,
-      summary: summary.summary,
-      categoryId: category?.id ?? "",
-      categoryIcon: summary.categoryIcon,
-      content: detail.content,
-      images: detail.images,
-      stats: summary.stats,
-    };
   },
 }));

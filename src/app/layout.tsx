@@ -30,7 +30,7 @@ export default function RootLayout({
       >
         {/* Header (Full Width) */}
         <Header />
-        <div className="flex flex-1 overflow-hidden w-full mx-auto pt-4">
+        <div className="flex flex-1 overflow-hidden w-full mx-auto">
           {/* Desktop Sidebar Area */}
           <aside className="hidden md:flex flex-col w-[400px] shrink-0 h-full overflow-hidden">
             <Sidebar className="w-full" />

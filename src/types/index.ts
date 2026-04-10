@@ -36,10 +36,17 @@ export interface HelpCenterData {
   articleDetails: ArticleDetailMap;
 }
 
+/**
+ * Zustand store contract.
+ * Contains only state fields and setter actions — no getter methods.
+ * Derived data is accessed via standalone selector functions (see store/selectors.ts).
+ */
 export interface HelpStore {
+  // Static data
   categories: Category[];
   articleDetails: ArticleDetailMap;
 
+  // Search state
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   filteredCategories: Category[];
@@ -49,13 +56,9 @@ export interface HelpStore {
   setIsSearching: (isSearching: boolean) => void;
   filterData: (query: string) => void;
 
+  // Navigation state
   activeArticleSlug: string | null;
   setActiveArticleSlug: (slug: string | null) => void;
-  getActiveArticleDetail: () => ArticleDetail | null;
-  getActiveArticleSummary: () => EnrichedArticle | null;
-  getActiveCategoryArticles: () => ArticleSummary[];
-  getActiveCategoryTitle: () => string;
-  getActiveMergedArticle: () => MergedArticle | null;
 }
 
 export type MergedArticle = {

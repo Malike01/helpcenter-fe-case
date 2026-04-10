@@ -8,7 +8,7 @@
         {
           "id": "g1",
           "slug": "itemavm-com-guvenilir-mi",
-          "title": "Manuel ve Stoktan Otomatik Teslimat Nedir?",
+          "title": "itemAVM.com Güvenilir Mi?",
           "summary": "itemAVM, güvenilir alışveriş deneyimi sunan, kullanıcı dostu bir platformdur. Tüm işlemler güvenlik protokolleri ile korunmaktadır.",
           "stats": {
             "views": 10998,
@@ -70,6 +70,28 @@
             "likes": 205,
             "dislikes": 20
           }
+        },
+        {
+          "id": "g7",
+          "slug": "hesap-silme-islemi",
+          "title": "Hesap Silme İşlemi",
+          "summary": "Hesabınızı kalıcı olarak silmek istiyorsanız izlemeniz gereken adımları inceleyin.",
+          "stats": {
+            "views": 3211,
+            "likes": 67,
+            "dislikes": 22
+          }
+        },
+        {
+          "id": "g8",
+          "slug": "sifre-sifirlama",
+          "title": "Şifre Sıfırlama",
+          "summary": "Şifrenizi unuttuysanız veya değiştirmek istiyorsanız sıfırlama adımlarını takip edin.",
+          "stats": {
+            "views": 8765,
+            "likes": 201,
+            "dislikes": 9
+          }
         }
       ]
     },
@@ -98,6 +120,28 @@
             "views": 4321,
             "likes": 98,
             "dislikes": 5
+          }
+        },
+        {
+          "id": "o3",
+          "slug": "taksitli-odeme-secenekleri",
+          "title": "Taksitli Ödeme Seçenekleri",
+          "summary": "Taksitli ödeme imkanları ve desteklenen banka kartlarını inceleyin.",
+          "stats": {
+            "views": 7654,
+            "likes": 189,
+            "dislikes": 11
+          }
+        },
+        {
+          "id": "o4",
+          "slug": "odeme-guvenligi",
+          "title": "Ödeme Güvenliği",
+          "summary": "Ödeme işlemlerinizin güvenlik protokolleri ve 3D Secure koruması hakkında bilgi edinin.",
+          "stats": {
+            "views": 5432,
+            "likes": 156,
+            "dislikes": 7
           }
         }
       ]
@@ -128,6 +172,50 @@
             "likes": 76,
             "dislikes": 3
           }
+        },
+        {
+          "id": "k3",
+          "slug": "kapak-fotografi-boyutlari",
+          "title": "Kapak Fotoğrafı Boyutları",
+          "summary": "Kapak fotoğrafınız için önerilen boyutları ve görünüm ipuçlarını inceleyin.",
+          "stats": {
+            "views": 4567,
+            "likes": 112,
+            "dislikes": 6
+          }
+        },
+        {
+          "id": "k4",
+          "slug": "kapak-fotografi-guncelleme",
+          "title": "Kapak Fotoğrafı Güncelleme",
+          "summary": "Mevcut kapak fotoğrafınızı nasıl değiştirebileceğinizi adım adım öğrenin.",
+          "stats": {
+            "views": 3210,
+            "likes": 89,
+            "dislikes": 4
+          }
+        },
+        {
+          "id": "k5",
+          "slug": "fotograf-kirpma-araci",
+          "title": "Fotoğraf Kırpma Aracı",
+          "summary": "Platform üzerindeki fotoğraf kırpma aracını kullanarak görsellerinizi düzenleyin.",
+          "stats": {
+            "views": 2345,
+            "likes": 54,
+            "dislikes": 3
+          }
+        },
+        {
+          "id": "k6",
+          "slug": "fotograf-kalitesi-ipuclari",
+          "title": "Fotoğraf Kalitesi İpuçları",
+          "summary": "Yüksek kaliteli fotoğraf yüklemek için dikkat etmeniz gereken noktaları öğrenin.",
+          "stats": {
+            "views": 1987,
+            "likes": 43,
+            "dislikes": 2
+          }
         }
       ]
     },
@@ -157,43 +245,7 @@
             "likes": 234,
             "dislikes": 11
           }
-        }
-      ]
-    },
-    {
-      "id": "kapak-fotografi-2",
-      "title": "Kapak Fotoğrafı Değiştirme",
-      "icon": "play",
-      "articles": [
-        {
-          "id": "k3",
-          "slug": "kapak-fotografi-boyutlari",
-          "title": "Kapak Fotoğrafı Boyutları",
-          "summary": "Kapak fotoğrafınız için önerilen boyutları ve görünüm ipuçlarını inceleyin.",
-          "stats": {
-            "views": 4567,
-            "likes": 112,
-            "dislikes": 6
-          }
         },
-        {
-          "id": "k4",
-          "slug": "kapak-fotografi-guncelleme",
-          "title": "Kapak Fotoğrafı Güncelleme",
-          "summary": "Mevcut kapak fotoğrafınızı nasıl değiştirebileceğinizi adım adım öğrenin.",
-          "stats": {
-            "views": 3210,
-            "likes": 89,
-            "dislikes": 4
-          }
-        }
-      ]
-    },
-    {
-      "id": "yayinci-ekosistemi-2",
-      "title": "Yayıncı Ekosistemi",
-      "icon": "signal",
-      "articles": [
         {
           "id": "y3",
           "slug": "yayinci-basvuru-sureci",
@@ -214,93 +266,6 @@
             "views": 9876,
             "likes": 267,
             "dislikes": 14
-          }
-        }
-      ]
-    },
-    {
-      "id": "odeme-yontemleri-2",
-      "title": "Ödeme Yöntemleri",
-      "icon": "shield",
-      "articles": [
-        {
-          "id": "o3",
-          "slug": "taksitli-odeme-secenekleri",
-          "title": "Taksitli Ödeme Seçenekleri",
-          "summary": "Taksitli ödeme imkanları ve desteklenen banka kartlarını inceleyin.",
-          "stats": {
-            "views": 7654,
-            "likes": 189,
-            "dislikes": 11
-          }
-        },
-        {
-          "id": "o4",
-          "slug": "odeme-guvenligi",
-          "title": "Ödeme Güvenliği",
-          "summary": "Ödeme işlemlerinizin güvenlik protokolleri ve 3D Secure koruması hakkında bilgi edinin.",
-          "stats": {
-            "views": 5432,
-            "likes": 156,
-            "dislikes": 7
-          }
-        }
-      ]
-    },
-    {
-      "id": "genel-konular-2",
-      "title": "Genel Konular",
-      "icon": "cross",
-      "articles": [
-        {
-          "id": "g7",
-          "slug": "hesap-silme-islemi",
-          "title": "Hesap Silme İşlemi",
-          "summary": "Hesabınızı kalıcı olarak silmek istiyorsanız izlemeniz gereken adımları inceleyin.",
-          "stats": {
-            "views": 3211,
-            "likes": 67,
-            "dislikes": 22
-          }
-        },
-        {
-          "id": "g8",
-          "slug": "sifre-sifirlama",
-          "title": "Şifre Sıfırlama",
-          "summary": "Şifrenizi unuttuysanız veya değiştirmek istiyorsanız sıfırlama adımlarını takip edin.",
-          "stats": {
-            "views": 8765,
-            "likes": 201,
-            "dislikes": 9
-          }
-        }
-      ]
-    },
-    {
-      "id": "kapak-fotografi-3",
-      "title": "Kapak Fotoğrafı Değiştirme",
-      "icon": "play",
-      "articles": [
-        {
-          "id": "k5",
-          "slug": "fotograf-kirpma-araci",
-          "title": "Fotoğraf Kırpma Aracı",
-          "summary": "Platform üzerindeki fotoğraf kırpma aracını kullanarak görsellerinizi düzenleyin.",
-          "stats": {
-            "views": 2345,
-            "likes": 54,
-            "dislikes": 3
-          }
-        },
-        {
-          "id": "k6",
-          "slug": "fotograf-kalitesi-ipuclari",
-          "title": "Fotoğraf Kalitesi İpuçları",
-          "summary": "Yüksek kaliteli fotoğraf yüklemek için dikkat etmeniz gereken noktaları öğrenin.",
-          "stats": {
-            "views": 1987,
-            "likes": 43,
-            "dislikes": 2
           }
         }
       ]

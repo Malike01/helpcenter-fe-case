@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 import { useHelpStore } from "@/store/useHelpStore";
 
 export function SearchBar({ className }: { className?: string }) {
-  const { searchQuery, setSearchQuery, filterData, setIsSearching } =
-    useHelpStore();
+  const searchQuery = useHelpStore((s) => s.searchQuery);
+  const setSearchQuery = useHelpStore((s) => s.setSearchQuery);
+  const filterData = useHelpStore((s) => s.filterData);
+  const setIsSearching = useHelpStore((s) => s.setIsSearching);
   const [localQuery, setLocalQuery] = useState(searchQuery);
 
   // Debounce for smooth filtering and skeleton simulation
@@ -20,7 +22,7 @@ export function SearchBar({ className }: { className?: string }) {
     }, 400);
 
     return () => clearTimeout(handler);
-  }, [localQuery, setSearchQuery, setIsSearching]);
+  }, [localQuery, setSearchQuery, filterData, setIsSearching]);
 
   // Keep local sync if global changes outside
   useEffect(() => {
@@ -37,6 +39,7 @@ export function SearchBar({ className }: { className?: string }) {
       <input
         type="text"
         value={localQuery}
+        aria-live="polite"
         onChange={(e) => setLocalQuery(e.target.value)}
         placeholder={TEXTS.common.searchPlaceholder}
         aria-label={TEXTS.common.searchPlaceholder}

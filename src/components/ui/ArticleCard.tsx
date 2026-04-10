@@ -59,11 +59,11 @@ export function ArticleCard({
       whileTap={{ scale: 0.98 }}
       onClick={() => navigateToArticle(article.slug)}
       className={cn(
-        "flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full",
+        "flex flex-col items-center text-center p-5 bg-card border border-border rounded-2xl hover:border-border/80 transition-all duration-300 group w-full h-full",
         className,
       )}
     >
-      <div className="w-16 h-16 flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110">
+      <div className="w-16 h-16 flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110">
         {iconSrc && (
           <Image
             src={iconSrc}
@@ -75,11 +75,11 @@ export function ArticleCard({
         )}
       </div>
 
-      <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-1">
+      <h3 className="text-[17px] font-semibold text-foreground mb-2 line-clamp-1">
         {article.title}
       </h3>
 
-      <p className="text-sm text-muted-foreground line-clamp-3 mb-6 leading-relaxed px-2">
+      <p className="text-[13px] text-muted-foreground line-clamp-3 mb-4 leading-relaxed px-2">
         {article.summary}
       </p>
 

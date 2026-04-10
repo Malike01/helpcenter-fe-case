@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import { TEXTS } from "@/constants";
@@ -30,6 +30,24 @@ const childVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
+/**
+ * Splits article content into two halves by paragraph count.
+ * Used to render the content + image + content layout.
+ */
+function splitContent(content: string): [string, string] {
+  const paragraphs = content.split("\n\n");
+
+  if (paragraphs.length <= 1) {
+    return [content, ""];
+  }
+
+  const midpoint = Math.ceil(paragraphs.length / 2);
+  return [
+    paragraphs.slice(0, midpoint).join("\n\n"),
+    paragraphs.slice(midpoint).join("\n\n"),
+  ];
+}
+
 export function ArticleDetailView() {
   const { activeSlug, navigateToHome } = useHashRouter();
   const [article, setArticle] = useState<MergedArticle | null>(null);
@@ -48,6 +66,17 @@ export function ArticleDetailView() {
     fetchArticleData();
   }, [activeSlug]);
 
+  const resolvedImages = useMemo(
+    () =>
+      article?.images.map((key) => articleImageMap[key]).filter(Boolean) ?? [],
+    [article?.images],
+  );
+
+  const [contentBefore, contentAfter] = useMemo(
+    () => (article ? splitContent(article.content) : ["", ""]),
+    [article],
+  );
+
   if (isLoading) return <ArticleSkeleton />;
 
   if (!article)
@@ -60,16 +89,12 @@ export function ArticleDetailView() {
       />
     );
 
-  const resolvedImages = article.images
-    .map((key) => articleImageMap[key])
-    .filter(Boolean);
-
   return (
     <motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-16"
     >
       <button onClick={navigateToHome}>
         <motion.div
@@ -90,10 +115,12 @@ export function ArticleDetailView() {
           {article.title}
         </h1>
 
+        {/* First half of content */}
         <div className="text-muted-foreground text-[15px] leading-relaxed whitespace-pre-line mb-8">
-          {article.content}
+          {contentBefore}
         </div>
 
+        {/* Article images */}
         {resolvedImages.length > 0 && (
           <motion.div
             variants={childVariants}
@@ -115,15 +142,13 @@ export function ArticleDetailView() {
             ))}
           </motion.div>
         )}
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">
-            {article.title}
-          </h1>
 
-          <div className="text-muted-foreground text-[15px] leading-relaxed whitespace-pre-line mb-8">
-            {article.content}
+        {/* Second half of content */}
+        {contentAfter && (
+          <div className="text-muted-foreground text-[15px] leading-relaxed whitespace-pre-line mb-4">
+            {contentAfter}
           </div>
-        </div>
+        )}
       </motion.div>
 
       <FeedbackSection
