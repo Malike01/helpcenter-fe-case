@@ -9,12 +9,12 @@ export interface ArticleSummary {
   slug: string;
   title: string;
   summary: string;
+  stats?: ArticleStats;
 }
 
 export interface ArticleDetail {
   content: string;
   images: string[];
-  stats: ArticleStats;
 }
 
 export interface Category {

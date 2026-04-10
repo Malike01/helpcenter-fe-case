@@ -9,9 +9,7 @@ import { ArticleCard } from "@/components/ui/ArticleCard";
 import { ArticleCardSkeleton } from "@/components/ui/ArticleCardSkeleton";
 import { QuestionIcon } from "@/assets/icons";
 import { Pagination } from "@/components/ui/Pagination";
-import { useHashRouter } from "@/lib/useHashRouter";
 import Image from "next/image";
-import { ArticleDetailView } from "@/components/features/ArticleDetailView";
 
 const ITEMS_PER_PAGE = 8;
 
@@ -36,7 +34,6 @@ const gridItemVariants = {
 export default function YardimMerkeziPage() {
   const { filteredArticles, isSearching } = useHelpStore();
   const [currentPage, setCurrentPage] = React.useState(1);
-  const { activeSlug } = useHashRouter();
 
   React.useEffect(() => {
     setCurrentPage(1);
@@ -48,10 +45,6 @@ export default function YardimMerkeziPage() {
     startIndex,
     startIndex + ITEMS_PER_PAGE,
   );
-
-  if (activeSlug) {
-    return <ArticleDetailView />;
-  }
 
   return (
     <div className="w-full max-w-7xl mx-auto flex flex-col items-center py-12 px-4 min-h-full">
@@ -116,14 +109,22 @@ export default function YardimMerkeziPage() {
               animate="visible"
               className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
             >
-              {currentArticles.map((article, index) => (
-                <motion.div
-                  key={`${article.id}-${index}`}
-                  variants={gridItemVariants}
-                >
-                  <ArticleCard article={article} />
-                </motion.div>
-              ))}
+              {currentArticles.map((item: any, index) => {
+                const articleData = item.article || item;
+                const iconData = item.categoryIcon || articleData.categoryIcon;
+
+                return (
+                  <motion.div
+                    key={`${articleData.id}-${index}`}
+                    variants={gridItemVariants}
+                  >
+                    <ArticleCard
+                      article={articleData}
+                      categoryIcon={iconData}
+                    />
+                  </motion.div>
+                );
+              })}
             </motion.div>
           ) : (
             <motion.div
@@ -137,7 +138,6 @@ export default function YardimMerkeziPage() {
             </motion.div>
           )}
         </AnimatePresence>
-
         <AnimatePresence>
           {!isSearching && totalPages > 1 && (
             <motion.div

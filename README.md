@@ -78,13 +78,12 @@ src/
 
 ## Alınan Kararlar
 
-### 1. Hash Tabanlı Routing
+### 1. Performans Odaklı Veri Çekimi ve Dinamik Routing
 
-Makale detay sayfaları için Next.js'in dosya tabanlı routing'i yerine **hash (#) tabanlı URL yönetimi** tercih edildi.
+Makale detay sayfaları için eski hash tabanlı yapı yerine Next.js **App Router Dinamik Routing (`/yardim-merkezi/[slug]`)** yapısına geçilmiştir.
 
-- **URL formatı:** `/yardim-merkezi#manuel-ve-stoktan-otomatik-teslimat-nedir`
-- **Neden:** Tek sayfa içinde ana sayfa ve detay görünümü arasında geçiş yapılması gerekiyordu. Hash routing ile tarayıcı geri/ileri butonları ve deep linking desteği sağlandı.
-- **Uygulama:** `useHashRouter` custom hook'u `hashchange` event'i dinleyerek URL hash'ini Zustand store ile senkronize eder.
+- **Neden:** Performans optimizasyonu amacıyla ana sayfada yalnızca kategori ve özet (summary) bilgileri yüklenir. Kullanıcı ilgili makaleye tıkladığında, sadece o makalenin detay içeriği çekilerek gereksiz veri yüklemesinin önüne geçilir.
+- **Uygulama:** `useHashRouter` hook'u (eski uyumluluk için aynı isimde bırakılmıştır) Next.js `useRouter` ile entegre edilmiştir.
 
 ### 2. Veri Yapısı: Summary vs Detail Ayrımı
 
@@ -93,7 +92,7 @@ JSON veri dosyası iki katmanlı olarak tasarlandı:
 - **`categories`** → Yalnızca `id`, `slug`, `title`, `summary` (hafif veri)
 - **`articleDetails`** → `content`, `images`, `stats` (ağır veri, slug ile erişilir)
 
-**Neden:** Ana sayfa yüklenirken tüm makale içeriklerinin çekilmesine gerek yok. Bu ayrım, gerçek bir API entegrasyonunda performans kazancı sağlayacak şekilde tasarlandı.
+**Neden:** Ana sayfa yüklenirken tüm makale içeriklerinin çekilmesine gerek yok. İlgili makaleye gidince routing parametreleri kullanılarak sadece ilgili makalenin detayına erişilir. Bu ayrım performans kazancı sağlar.
 
 ### 3. Feedback Bileşeninde Local State
 
