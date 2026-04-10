@@ -9,7 +9,6 @@ import { iconMap } from "@/constants";
 
 interface ArticleCardProps {
   article: ArticleSummary;
-  categoryTitle: string;
   categoryIcon: string;
   className?: string;
 }
@@ -36,7 +35,6 @@ const StatPill = ({
 
 export function ArticleCard({
   article,
-  categoryTitle,
   categoryIcon,
   className,
 }: ArticleCardProps) {
@@ -78,7 +76,7 @@ export function ArticleCard({
       </div>
 
       <h3 className="text-[17px] font-semibold text-foreground mb-2 line-clamp-1">
-        {categoryTitle}
+        {article.title}
       </h3>
 
       <p className="text-[13px] text-muted-foreground line-clamp-3 mb-4 leading-relaxed px-2">

@@ -30,8 +30,10 @@ const gridItemVariants = {
 };
 
 export function HelpCenterContent() {
-  const { filteredArticles, isSearching } = useHelpStore();
   const [currentPage, setCurrentPage] = React.useState(1);
+
+  const filteredArticles = useHelpStore((s) => s.filteredArticles);
+  const isSearching = useHelpStore((s) => s.isSearching);
 
   React.useEffect(() => {
     setCurrentPage(1);
@@ -80,7 +82,6 @@ export function HelpCenterContent() {
                 >
                   <ArticleCard
                     article={articleData}
-                    categoryTitle={articleData.categoryTitle}
                     categoryIcon={iconData}
                     className="flex-1"
                   />

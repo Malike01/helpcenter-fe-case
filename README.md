@@ -43,8 +43,8 @@ npm run dev
 
 | Teknoloji                 | Versiyon | Kullanım Amacı                                   |
 | ------------------------- | -------- | ------------------------------------------------ |
-| **Next.js**               | 14.2     | App Router, SSR/SSG, dosya tabanlı routing       |
-| **React**                 | 18       | UI bileşen kütüphanesi                           |
+| **Next.js**               | 16       | App Router, RSC, dosya tabanlı routing           |
+| **React**                 | 19       | UI bileşen kütüphanesi                           |
 | **TypeScript**            | 5        | Tip güvenliği ve geliştirici deneyimi            |
 | **Tailwind CSS**          | 3.4      | Utility-first CSS framework                      |
 | **Zustand**               | 5        | Hafif ve performanslı global state yönetimi      |
@@ -59,18 +59,18 @@ npm run dev
 ```
 src/
 ├── app/                    # Next.js App Router sayfaları
-│   ├── yardim-merkezi/     # Ana sayfa ve makale detay (Hash-Based Routing)
+│   ├── yardim-merkezi/     # Ana sayfa (Server Component) ve makale detay
 │   ├── layout.tsx          # Root layout (Header + Sidebar + Main)
 │   └── globals.css         # CSS değişkenleri ve global stiller
 ├── assets/                 # Statik görseller ve ikonlar
 ├── components/
-│   ├── features/           # İş mantığı bileşenleri (ArticleDetailView, HelpCenterContent, HelpCenterHero)
+│   ├── features/           # İş mantığı bileşenleri (ArticleDetailView, HelpCenterClientShell, HelpCenterHero)
 │   ├── layout/             # Yapısal bileşenler (Header, Sidebar)
 │   └── ui/                 # Yeniden kullanılabilir UI bileşenleri (ArticleCard, Pagination, SearchBar)
 ├── constants/              # Statik metinler (TEXTS)
-├── lib/                    # Utility fonksiyonları ve custom hook'lar (useHashRouter)
+├── lib/                    # Utility fonksiyonları ve custom hook'lar (useHashRouter, data service)
 ├── mock/                   # JSON veri kaynağı
-├── store/                  # Zustand store (useHelpStore)
+├── store/                  # Zustand store (useHelpStore) ve selector fonksiyonları (selectors.ts)
 └── types/                  # TypeScript tip tanımları
 ```
 
@@ -82,30 +82,34 @@ src/
 
 Uygulama, tek bir sayfa yapısı içerisinde (Single Page Application deneyimi) yüksek performanslı bir routing mekanizması kullanır.
 
-- **Neden:** Makale geçişlerinde tam sayfa yenilemesini (full page reload) önlemek ve Next.js'in App Router avantajlarını korurken fragment bazlı state yönetimini (`id` bazlı linkleme) sağlamak için tercih edildi.
+- **Neden:** Makale geçişlerinde tam sayfa yenilemesini (full page reload) önlemek ve Next.js'in App Router avantajlarını korurken slug bazlı state yönetimini (hash (#) tabanlı linkleme) sağlamak için tercih edildi.
 - **Uygulama:** `useHashRouter` custom hook'u geliştirildi. Bu hook:
   - `window.location.hash` değerini dinleyerek global store'daki `activeArticleSlug`'ı günceller.
-  - `router.push` yerine URL hash'ini manipüle ederek tarayıcı geçmişini (history) korur.
+  - URL hash'ini manipüle ederek tarayıcı geçmişini (history) korur.
   - Paylaşılabilir URL desteği sağlar (Örn: `/yardim-merkezi#hesap-guvenligi`).
 
-### 2. Performans Odaklı Veri Çekimi
+### 2. Server Component Mimarisi
 
-- **Summary Model:** Ana sayfada yalnızca kategori ve özet (summary) bilgileri yüklenir.
-- **Hydration Model:** Kullanıcı ilgili makaleye tıklandığında, sadece o makalenin detay içeriği (`content`, `images`) çekilerek gereksiz veri yüklemesinin önüne geçilir.
-- **Server Components:** Statik bölümler (Hero, static text) Server Component olarak render edilerek JS bundle boyutu optimize edilmiştir.
+- **Sayfa-seviyesinde RSC:** `yardim-merkezi/page.tsx` bir Server Component olarak render edilir. Statik `HelpCenterHero` bileşeni sunucu tarafında render edilerek client JS bundle'ından hariç tutulur.
+- **Client Boundary:** İnteraktif bölümler (`HelpCenterClientShell`) ayrı bir `"use client"` boundary içerisinde çalışır. Bu sayede yalnızca etkileşim gerektiren bileşenler client bundle'a dahil edilir.
+- **Veri Servisi:** `lib/data.ts` dosyası `"use server"` directive'i ile makale detay verilerini sunucuda çözümleyen asenkron bir servis katmanı sunar.
 
 ### 3. State Yönetimi: Zustand
 
 Filtreleme, makale seçimi ve arama state'i için **Zustand** kullanılmıştır.
+
+- **Selector Pattern:** Store'a erişim her yerde `useHelpStore((s) => s.field)` selector pattern'i ile yapılır. Bu, gereksiz re-render'ları önler.
+- **Standalone Selectors:** Türetilmiş veri (merged article, category lookup vb.) `store/selectors.ts` dosyasındaki bağımsız selector fonksiyonları ile hesaplanır.
+- **Filter Cache:** `filterData` fonksiyonu aynı query tekrar geldiğinde hesaplamayı atlayan bir cache mekanizması içerir.
 - **Senkronizasyon:** Arama çubuğu (Header ve Sidebar) tek bir store üzerinden senkronize çalışır.
-- **Selector Pattern:** Store içindeki veriye erişirken selector'lar kullanılarak gereksiz re-render'lar minimuma indirgenmiştir.
 
 ---
 
 ## Notlar
 
 - Uygulama **dark mode** teması üzerine kurulmuştur.
-- Mock veri `src/mock/helpCenterData.json` dosyasında tutulur.
+- Mock veri `src/mock/helpCenterData.json` dosyasında tutulur (4 kategori, 22 makale).
 - Sidebar ve Mobil Drawer animasyonları **Framer Motion** ile akıcı hale getirilmiştir.
-- Proje **fully responsive** olup, mobil cihazlarda optimize edilmiş bir deneyim sunar.
-- GitHub Actions ile CI/CD süreçleri (build, lint, type-check) otomatiğe bağlanmıştır.
+- Proje responsive olup, mobil cihazlarda optimize edilmiş bir deneyim sunar.
+- GitHub Actions ile CI/CD süreçleri (build, type-check) otomatiğe bağlanmıştır.
+- Daha fazla teknik detay için [SDD.md](SDD.md) dosyasını inceleyebilirsiniz.

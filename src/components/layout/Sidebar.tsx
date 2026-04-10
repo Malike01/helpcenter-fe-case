@@ -13,7 +13,7 @@ import { iconMap } from "@/constants";
 
 export function Sidebar({ className }: { className?: string }) {
   const { activeSlug, navigateToArticle } = useHashRouter();
-  const { filteredCategories } = useHelpStore();
+  const filteredCategories = useHelpStore((s) => s.filteredCategories);
   const [openCategoryId, setOpenCategoryId] = useState<string | null>(null);
 
   useEffect(() => {

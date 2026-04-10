@@ -12,7 +12,8 @@ import { useHelpStore } from "@/store/useHelpStore";
  */
 export function useHashRouter() {
   const pathname = usePathname();
-  const { activeArticleSlug, setActiveArticleSlug } = useHelpStore();
+  const setActiveArticleSlug = useHelpStore((s) => s.setActiveArticleSlug);
+  const activeArticleSlug = useHelpStore((s) => s.activeArticleSlug);
 
   useEffect(() => {
     const syncHashToStore = () => {
@@ -26,12 +27,9 @@ export function useHashRouter() {
     return () => window.removeEventListener("hashchange", syncHashToStore);
   }, [setActiveArticleSlug]);
 
-  const navigateToArticle = useCallback(
-    (slug: string) => {
-      window.location.hash = slug;
-    },
-    [],
-  );
+  const navigateToArticle = useCallback((slug: string) => {
+    window.location.hash = slug;
+  }, []);
 
   const navigateToHome = useCallback(() => {
     window.history.pushState(null, "", pathname);
